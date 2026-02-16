@@ -1,0 +1,258 @@
+(function () {
+    'use strict';
+
+    angular
+        .module('app.UserPost')
+        .controller('AddEditPostController', AddEditPostController);
+
+    /** @ngInject */
+    function AddEditPostController($mdDialog,Dialog,$state, Constants, $document, HTTP, api, SelectedPost) {
+
+        var vm = this;
+ var formdata;
+
+        Init();
+
+        //==================  Method Definations  ==================//
+
+        function Init() {
+            vm.obj_Info = {};
+            vm.currentLoggedInUser = Constants.getObjByKey('USER_INFO');
+            vm.SelectedPostObj = angular.copy(SelectedPost);
+          
+            vm.Constants_Types = Constants.Constants_Types();
+            vm.Modules = Constants.Modules();
+            vm.SelectedConstants_Type = vm.Constants_Types.Academics__University;
+            vm.SchoolList = [];
+            vm.DegreesList = [];
+
+            // GetOrganizationsOrInstitutes(vm.Constants_Types.Academics__University.SubCategoryID);
+            // GetSubcategoryTitle(vm.Constants_Types.Academics__University.SubCategoryID);
+            // get post types
+            GetSubCategoryConstants(vm.Constants_Types.Post__Job_Vacancy.CategoryID)
+
+
+            if (vm.SelectedPostObj.IsEditMode == false) {
+                vm.AddOrEditTitle = "Add";
+            } else {
+                vm.AddOrEditTitle = "Edit"
+
+            }
+        }
+
+        vm.GetSubcategoryTitle = GetSubcategoryTitle;
+        function GetSubcategoryTitle(SubCategoryID) {
+            vm.BaseURL = api.GetSubcategoryTitle;
+            var reqObj = {};
+            reqObj.SubCategoryID = SubCategoryID;
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null && response.data.length > 0) {
+                    vm.DegreesList = response.data;
+                    console.log("vm.DegreesList", vm.DegreesList);
+                }
+            });
+        }
+        vm.AddUserSubCategory = AddUserSubCategory;
+        function AddUserSubCategory() {
+            vm.BaseURL = api.AddUserSubCategory;
+            var reqObj = angular.copy(vm.obj_Info);
+            
+            reqObj.UserID = vm.currentLoggedInUser.UserID;
+            reqObj.CategoryID = vm.Constants_Types.Post__Job_Vacancy.CategoryID;
+            reqObj.CategoryTitle = vm.Constants_Types.Post__Job_Vacancy.CategoryTitle;
+            reqObj.SubCategoryID = vm.SelectedPostType.SubCategoryID;
+            reqObj.SubCategoryTitle = vm.SelectedPostType.SubCategoryTitle;
+            reqObj.User_SubCategoryOrganizationID = reqObj.User_SubCategoryOrganizationObj.User_SubCategoryOrganizationID ;
+            reqObj.User_SubCategoryOrganizationName = reqObj.User_SubCategoryOrganizationObj.User_SubCategoryOrganizationName ;
+            reqObj.User_SubCategoryTitleID = reqObj.User_SubCategoryTitleObj.User_SubCategoryTitleID ;
+            reqObj.User_SubCategoryTitle = reqObj.User_SubCategoryTitleObj.User_SubCategoryTitle ;
+            reqObj.AdminApprovalStatusID = ( vm.currentLoggedInUser.UserTypeID ==  vm.Constants_Types.UserType__Admin.SubCategoryID ?  vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID : vm.Constants_Types.AdminApprovalStatus__Pending.SubCategoryID );
+            reqObj.AdminApprovalStatusTitle = ( vm.currentLoggedInUser.UserTypeID ==  vm.Constants_Types.UserType__Admin.SubCategoryID ?  vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryTitle : vm.Constants_Types.AdminApprovalStatus__Pending.SubCategoryTitle );
+            reqObj.StartDate = ( reqObj.StartDate == null ? null :  Constants.dateformate( reqObj.StartDate));
+            reqObj.EndDate = ( reqObj.EndDate == null ? null :  Constants.dateformate( reqObj.EndDate));
+          
+            console.log("reqObj",reqObj);
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                $mdDialog.hide();
+                Dialog.ok(response.data);
+                $state.reload();
+            });
+        }
+
+     
+
+        vm.GetOrganizationsOrInstitutes = GetOrganizationsOrInstitutes;
+        function GetOrganizationsOrInstitutes(SubCategoryID) {
+            vm.BaseURL = api.GetOrganizationsOrInstitutes;
+            var reqObj = {};
+            reqObj.SubCategoryID = SubCategoryID;
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null) {
+
+                    vm.SchoolList = response.data;
+                    console.log("vm.SchoolList", vm.SchoolList);
+
+                }
+
+            });
+        }
+
+
+        vm.ConstantTypechanged = ConstantTypechanged;
+        function ConstantTypechanged() {
+
+            vm.obj_Info.User_SubCategoryOrganizationObj = {};
+            vm.obj_Info.User_SubCategoryTitleObj = {};
+
+            GetOrganizationsOrInstitutes(vm.SelectedConstants_Type.SubCategoryID);
+            GetSubcategoryTitle(vm.SelectedConstants_Type.SubCategoryID);
+
+
+            // if (vm.SelectedConstants_Type.SubCategoryID == vm.Constants_Types.Academics__School.SubCategoryID) {
+            //     GetOrganizationsOrInstitutes(vm.Constants_Types.Academics__School.SubCategoryID);
+            //     GetSubcategoryTitle(vm.Constants_Types.Academics__School.SubCategoryID);
+            // }
+            // else if (vm.SelectedConstants_Type.SubCategoryID == vm.Constants_Types.Academics__College.SubCategoryID) {
+            //     GetOrganizationsOrInstitutes(vm.Constants_Types.Academics__College.SubCategoryID);
+            //     GetSubcategoryTitle(vm.Constants_Types.Academics__College.SubCategoryID);
+            // }
+            // else if (vm.SelectedConstants_Type.SubCategoryID == vm.Constants_Types.Academics__University.SubCategoryID) {
+            //     GetOrganizationsOrInstitutes(vm.Constants_Types.Academics__University.SubCategoryID);
+            //     GetSubcategoryTitle(vm.Constants_Types.Academics__University.SubCategoryID);
+            // }
+    
+
+        }
+
+        vm.Postypechanged = Postypechanged;
+        function Postypechanged() {
+
+            vm.obj_Info.User_SubCategoryOrganizationObj = {};
+            vm.obj_Info.User_SubCategoryTitleObj = {};
+
+            GetOrganizationsOrInstitutes(vm.SelectedPostType.SubCategoryID);
+            GetSubcategoryTitle(vm.SelectedPostType.SubCategoryID);
+ 
+
+        }
+
+        vm.AddEditManagement = AddEditManagement;
+        function AddEditManagement(event, IsEditMode, TypeTitle, ParentId, ModuleID, ChildObj) {
+            var reqObj = {};
+            reqObj.IsEditMode = IsEditMode;
+            reqObj.ModuleID = ModuleID;
+            reqObj.TypeTitle = TypeTitle;
+            reqObj.ParentID = ParentId;
+
+            $mdDialog.show({
+                controller: 'AddEditManagementController',
+                controllerAs: 'vm',
+                templateUrl: 'app/main/campus-strength/dialogs/add-edit-management/add-edit-management.html',
+                parent: angular.element($document.body),
+                targetEvent: event,
+                fullscreen: true,
+                multiple: true,
+                clickOutsideToClose: true,
+                locals: {
+                    SelectedObj: reqObj
+                }
+
+            }).then(function (ConstantObj) {
+                if (ConstantObj != null) {
+                   if (ModuleID == vm.Modules.OraganizationOrInstitute ) {
+                        ChildObj.User_SubCategoryOrganizationObj = {};
+                        // ChildObj = ConstantObj;
+                        ChildObj.User_SubCategoryOrganizationObj.SubCategoryID = ConstantObj.ParentID;
+                        ChildObj.User_SubCategoryOrganizationObj.User_SubCategoryOrganizationName = ConstantObj.Title;
+                        ChildObj.User_SubCategoryOrganizationObj.User_SubCategoryOrganizationID = ConstantObj.ID;
+                        vm.SchoolList.push(ChildObj.User_SubCategoryOrganizationObj);
+                    }
+                   
+                    else if (ModuleID == vm.Modules.DegreeOrJobOrSkillTitle ) {
+                        ChildObj.User_SubCategoryTitleObj = {};
+                        //   ChildObj = ConstantObj;
+                        ChildObj.User_SubCategoryTitleObj.SubCategoryID = ConstantObj.ParentID;
+                        ChildObj.User_SubCategoryTitleObj.User_SubCategoryTitle = ConstantObj.Title;
+                        ChildObj.User_SubCategoryTitleObj.User_SubCategoryTitleID = ConstantObj.ID;
+                        vm.DegreesList.push(ChildObj.User_SubCategoryTitleObj);
+                    }
+                    
+                    
+                }
+
+            });
+        }
+        vm.GetSubCategoryConstants = GetSubCategoryConstants;
+        function GetSubCategoryConstants(CategoryID) {
+            vm.BaseURL = api.GetSubCategoryConstants;
+            var reqObj = {};
+            reqObj.categoryID = CategoryID;
+            reqObj.Status = true;
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null) {
+                    vm.PostTypeList = response.data;
+                    console.log("vm.PostTypeList", vm.PostTypeList);
+                }
+
+            });
+        }
+
+        vm.closeDialog = closeDialog;
+        function closeDialog(UserObj) {
+            $mdDialog.hide(UserObj);
+        }
+  //nabeel work
+        vm.SendFormDataToServer = SendFormDataToServer;
+        function SendFormDataToServer(file) {
+
+            formdata = new FormData();
+            var response = imageValidateService.myFunc(file.files);
+
+            if (response != true) {
+                vm.validateError = response;
+                formdata = "";
+            } else {
+
+
+                for (var i = 0; i < file.files.length; i++) {
+                    formdata.append("uploadedFile", file.files[i])
+                }
+
+                uploadStudentImg(function (fileList) {
+                    vm.obj_Info.PostFilesList = vm.obj_Info.PostFilesList || [];
+                    $.each(fileList, function (i) {
+                        vm.obj_Info.PostFilesList.push({
+                            "User_SubCategoryFileID": 0,
+                            "User_SubCategoryFilename": fileList[i]
+                        });
+                    });
+                });
+                vm.validateError = "";
+            }
+        }
+
+
+        //==================  Set FormDat Obj ==================//
+        function uploadStudentImg(callback) {
+
+            $http({
+                method: "POST",
+                url: api.UploadUserPicture,
+                transformRequest: [],
+                headers: {
+                    'Content-Type': undefined,
+                    'Authorization': 'bearer ' + StorageService.getItem(localStorageService, 'TOKKEN_KEY').access_token
+                },
+                data: formdata
+            }).then(function mySucces(response) {
+             
+                callback(response.data.FileNames);
+
+            }, function (error) {
+                Dialog.ok("Something wrong to upload image");
+                console.log(error);
+            })
+        }
+//nabeel work
+    }
+})();

@@ -1,0 +1,194 @@
+<div id="event-users" class="page-layout simple left-sidenav inner-sidenav">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="space-between center">
+
+        <!-- APP TITLE -->
+        <div layout="row" layout-align="start center">
+            <!-- <md-button class="md-icon-button sidenav-toggle" hide-gt-md ng-click="vm.toggleSidenav('sidenav')"
+                       aria-label="Toggle sidenav" translate translate-attr-aria-label="CONTACTS.TOGGLE_SIDENAV">
+                <md-icon md-font-icon="icon-menu" class="icon"></md-icon>
+            </md-button> -->
+
+            <div class="logo" layout="row" layout-align="start center">
+                <span class="logo-icon">
+                    <md-icon md-font-icon="icon-account-box" class="s24"></md-icon>
+                </span>
+                <span class="logo-text">Users</span>
+            </div>
+        </div>
+        <!-- / APP TITLE -->
+
+        <!-- SEARCH -->
+        <div class="search-input-wrapper" layout="row" layout-align="start center">
+            <form ng-submit="vm.GetUsers(null)" style="width: 100%;">
+                <label for="search">
+                    <md-icon ng-click="vm.GetUsers(null)" md-font-icon="icon-magnify"></md-icon>
+                </label>
+                <md-input-container md-no-float class="m-0">
+                    <input id="search" placeholder="Search" type="text" ng-model="vm.search">
+                </md-input-container>
+                <input type="submit" style="display: none">
+            </form>
+        </div>
+        <!-- / SEARCH -->
+
+    </div>
+    <!-- / HEADER -->
+
+
+    <!-- CONTENT -->
+    <div class="content" md-background-bg layout="row" layout-align="start start">
+
+
+        <!-- SIDENAV -->
+        <!-- <md-sidenav class="sidenav main-sidenav md-white-bg" ms-scroll md-is-locked-open="$mdMedia('gt-md')"
+                    layout="column" flex="100" md-component-id="sidenav"
+                    ms-sidenav-helper ng-include="'app/main/apps/contacts/sidenavs/main/main-sidenav.html'">
+        </md-sidenav> -->
+        <!-- / SIDENAV -->
+
+        <!-- MAIN -->
+        <div class="main scrollable" ms-scroll>
+
+            <!-- CONTACT LIST -->
+            <md-list class="contacts-list">
+
+                <!-- CONTACT LIST HEADER -->
+                <md-subheader class="md-no-sticky md-white-bg">
+
+                    <div layout="row" layout-align="space-between center">
+
+                        <div class="list-title" layout="row" layout-align="start center"
+                            ng-hide="editGroupForm.$visible">
+                            <span>All Users ({{vm.EventUsersList.length}}) </span>
+
+
+                        </div>
+
+                    </div>
+
+                </md-subheader>
+                <!-- / CONTACT LIST HEADER -->
+
+                <!-- CONTACT ITEM -->
+                <!-- ng-class="{'selected': vm.isSelected(contact)}" -->
+                <!-- ng-repeat="Eventuser in vm.EventUsersList  |  orderBy: vm.listOrder :vm.listOrderAsc | filter:query as filteredContacts track by Eventuser.id " -->
+                <!-- ng-click="vm.openContactDialog($event, Eventuser)" -->
+
+                <md-list-item class="contact-item md-white-bg" md-ink-ripple
+                    ng-repeat="Eventuser in vm.EventUsersList   track by $index "
+                    ng-style="{'transform': 'translate3d(0px, '+$index * 100+'%, 0px)', 'z-index': vm.EventUsersList.length - $index}">
+
+                    <!-- <md-checkbox ng-checked="vm.exists(contact, vm.EventUsersList)"
+                                 ng-click="vm.toggleSelectContact(contact, $event)"
+                                 aria-label="{{vm.exists(contact, vm.EventUsersList) ? 'Deselect' : 'Select'}}">
+                    </md-checkbox> -->
+
+                    <img ng-if="Eventuser.UserImageName != null" class="md-avatar"
+                        ng-src="{{vm.UserImagesPath+Eventuser.UserImageName}}" />
+                    <img ng-if="Eventuser.UserImageName == null" class="md-avatar"
+                        src="assets/images/avatars/default_user.png" />
+                    <!-- ng-src="{{Eventuser.avatar}}"/> -->
+
+                    <p class="text-truncate font-weight-600">{{Eventuser.FullName}} {{Eventuser.lastName}}</p>
+
+
+                    <p class="email text-truncate hide show-gt-sm">
+                        {{Eventuser.Email}}
+                    </p>
+
+                    <p class="phone text-truncate hide show-gt-md">
+                        {{Eventuser.FATHER_NAME}}
+                    </p>
+
+                    <p class="phone text-truncate hide show-gt-md">
+                        {{Eventuser.STUDENT_ID}}
+                    </p>
+
+                    <p class="job-title text-truncate hide show-gt-lg">
+                        <span ng-if="Eventuser.ContactNumber != null">
+                            {{Eventuser.ContactNumber}}
+                        </span>
+                        <span ng-if="Eventuser.ContactNumber == null">
+                            {{Eventuser.ContactNumber2}}
+                        </span>
+                    </p>
+
+                    <p class="company text-truncate hide show-gt-lg">
+                        {{Eventuser.CampusName }}
+                    </p>
+
+                    <div class="actions" layout="row" layout-align="start center"
+                        ng-click="vm.GoToUserDetail( Eventuser , $index)">
+                        <md-button style="cursor: pointer;" class="md-icon-button" aria-label="Toggle starred">
+                            <md-icon md-font-icon="icon-information" class="amber-fg"></md-icon>
+
+                        </md-button>
+
+                        <!-- <md-menu>
+                            <md-button class="md-icon-button" aria-label="More" translate
+                                       translate-attr-aria-label="CONTACTS.MORE">
+                                <md-icon md-font-icon="icon-dots-vertical" ng-click="$mdOpenMenu($event)"></md-icon>
+                            </md-button>
+
+                            <md-menu-content width="3">
+                                <md-menu-item>
+                                    <md-button ng-click="vm.deleteContactConfirm(contact, ev)"
+                                               translate="CONTACTS.DELETE_CONTACT">
+                                        Delete Contact
+                                    </md-button>
+                                </md-menu-item>
+
+                                <md-divider ng-if="vm.user.groups"></md-divider>
+
+                                <md-subheader class="md-no-sticky" ng-if="vm.user.groups">Groups</md-subheader>
+
+                                <md-list-item ng-if="vm.user.groups" ng-repeat="group in vm.user.groups"
+                                              ng-click="vm.toggleInArray(Eventuser.id,group.contactIds)">
+                                    <p class="pl-8"
+                                       ng-style="vm.exists(Eventuser.id,group.contactIds) && {'font-weight':'500'}">
+                                        {{group.name}}
+                                    </p>
+                                </md-list-item>
+
+                            </md-menu-content>
+                        </md-menu> -->
+
+                    </div>
+
+                </md-list-item>
+                <!-- CONTACT ITEM -->
+
+            </md-list>
+
+
+            <!-- / CONTACT LIST -->
+            <md-progress-linear ng-if=vm.GetUsersloader class="md-accent" md-mode="indeterminate"></md-progress-linear>
+            <!-- NO RESULTS -->
+            <md-list-item class="no-results md-white-bg"
+                ng-show="vm.EventUsersList.length === 0 && vm.GetUsersloader == false">
+                <p>No results..</p>
+            </md-list-item>
+            <!-- / NO RESULTS -->
+
+        </div>
+
+
+
+        <!-- / MAIN -->
+
+    </div>
+
+    <div id="add-contact-button" style="text-align: center;z-index: 5;"
+        ng-if="vm.EventUsersList.length > 0 && vm.IsLoadMoreAvailble == true">
+        <md-button ng-disabled="vm.GetUsersloader == true" ng-click="vm.GetUsers('next')" class="md-accent md-raised">
+            Load More
+        </md-button>
+        <md-progress-circular ng-if="vm.GetUsersloader == true" class="md-accent md-hue-3" md-diameter="25px">
+        </md-progress-circular>
+    </div>
+    <!-- / CONTENT -->
+
+
+</div>

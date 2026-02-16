@@ -1,0 +1,279 @@
+<div id="campus-strength-report" class="page-layout simple fullwidth" layout="column">
+    <md-progress-linear ng-if=vm.IsLoading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+
+
+    <!-- HEADER -->
+    <!-- <div class="header md-accent-bg" layout="row" style="height: 68px;min-height: 68px;max-height: 68px;">
+
+        <div flex="100">
+            <form ng-submit="vm.GetUserSubcategories()">
+                <md-icon ng-click="vm.GetUserSubcategories()" md-menu-align-target md-font-icon="icon-magnify"
+                    class="icon s24"></md-icon>
+
+                <input type="text" class="yawar_input" ng-model="vm.searchquery"
+                    placeholder="Search Student in {{ (  vm.segcode == null  ?  'Institute' : 'Campus' ) }}">
+                <input type="submit" style="display: none">
+
+            </form>
+        </div>
+    </div> -->
+    <!-- / HEADER -->
+
+    <div style="margin-left:20px">
+
+        <div layout="column" layout-gt-xs="row">
+
+            <md-input-container style="width:20%">
+                <label>Company</label>
+                <md-select required ng-model="vm.cmpcode"
+                    ng-change="vm.GetCampusesByCmpCode();vm.segcode=null">
+                    <md-option ng-if="company.CMPCODE == 4 || company.CMPCODE == 6" ng-value="company.CMPCODE"
+                        ng-repeat="company in vm.Companies">
+                        {{company.CMPNAME}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>Campus</label>
+
+                <md-select required ng-model="vm.segcode">
+                    <md-option ng-value="campus.SEGCODE" ng-repeat="campus in vm.Campuses">
+                        {{campus.SEGNAME}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>Organization Level</label>
+                <md-select ng-change="vm.ConstantTypechanged()" name="OrganizationLevel"
+                    ng-model="vm.SelectedConstants_Type">
+                    <md-option ng-value="vm.Constants_Types.Academics__School">
+                        School
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Academics__College">
+                        College
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Academics__University">
+                        University
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Job__Job">
+                        Job
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Skill__Skill">
+                        Skill/Expertise
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+
+            
+            <md-input-container  style="width: 15%;">
+                <label>Organization</label>
+                <md-select name="presentaddresscountry"
+                    ng-model="vm.obj_Info.User_SubCategoryOrganizationObj"
+                    ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                    <md-option ng-repeat="School in vm.SchoolList" ng-value="School">
+                        {{School.User_SubCategoryOrganizationName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container  style="width: 15%;">
+                <label>Degree</label>
+
+                <md-select name="presentaddressstate"
+                    ng-disabled="vm.obj_Info.User_SubCategoryOrganizationObj == null"
+                    ng-model="vm.obj_Info.User_SubCategoryTitleObj"
+                    ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                    <md-option ng-repeat="Degree in vm.DegreesList" ng-value="Degree">
+                        {{Degree.User_SubCategoryTitle}}
+                    </md-option>
+                </md-select>
+
+            </md-input-container>
+ 
+            </md-input-container>
+
+            <md-input-container>
+                <md-button ng-disabled="vm.SelectedConstants_Type == null || vm.cmpcode == null || vm.segcode == null" class="md-accent md-raised md-primary"
+                    ng-click="vm.GetUserSubcategories()">
+                    Submit
+                </md-button>
+            </md-input-container>
+        </div>
+
+    </div>
+
+    <div style="text-align: center" ng-if="vm.CampusStrengthList.length == 0 && vm.IsLoading == false">
+        <span>No Data Found</span>
+    </div>
+    <div style="text-align: center" ng-if="vm.CampusStrengthList.length > 0 && vm.IsLoading == false">
+        <!-- <md-input-container style="width:15%">
+            <label>Installment Status</label>
+            <md-select ng-model="vm.installmentStatus" ng-change="vm.installmentStatusChanged()">
+                <md-option ng-value=null>
+                    All
+                </md-option>
+                <md-option ng-value="1">
+                    Created
+                </md-option>
+                <md-option ng-value="2">
+                    Not Created
+                </md-option>
+            </md-select>
+        </md-input-container> -->
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-button ng-if="vm.CampusStrengthList.length < vm.PageSize" style="padding: 0px;height: 30px;width: 30px;"
+            ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+    </div>
+
+    <table id="PrintDiv" ng-if="vm.CampusStrengthList.length > 0" class="simple" ms-responsive-table>
+        <style>
+            .yawar_heading {
+                color: #32c5d2 !important;
+            }
+
+            .yawar_tdBorder {
+                border: 1px solid #e7ecf1;
+                color: black;
+                text-align: center;
+                /* font-size: 13px;
+                padding: 0 0 !important;
+                min-width: 0px !important; */
+            }
+
+            @media print {
+                .hide_div_in_print {
+                    display: none;
+                }
+            }
+        </style>
+        <thead>
+            <tr>
+                <th colspan="21">
+                    <h1 class="yawar_heading">Students</h1>
+                    <b>
+                        Total :
+                    </b>
+                    <span>
+                        {{vm.CampusStrengthList.length}}
+                        <!-- {{vm.CustomArrayCount}} -->
+                    </span>
+ 
+
+                    <br>
+                    <h2 ng-if="vm.CampusStrengthList.length > vm.PageSize"
+                        style="text-align: center;background-color: #8deeee;font-style: italic;color: black;border-radius: 46px;width: 70%;margin: 0 auto;">
+                        Note: Only {{vm.PageSize}} out of {{vm.CampusStrengthList.length}} Students are displaying ,
+                        you
+                        can
+
+
+                        <b style="cursor: pointer;" ng-click="vm.ExportToExcel('tableDivId')">Download Excell </b>
+
+                        <md-button style="padding: 0px;height: 30px;width: 30px;"
+                            ng-click="vm.ExportToExcel('tableDivId')" class="md-accent md-icon-button"
+                            aria-label="More">
+                            <md-icon md-font-icon="icon-file-excel"></md-icon>
+                        </md-button>
+
+                        to see full data
+                        <br>
+                        Search Will work on full data ({{vm.CampusStrengthList.length}} Students)
+                        <!-- <br>
+                        <span >
+                            <input type="text" ng-model="vm.SearchQuery"
+                                placeholder="Search on full data ({{vm.CampusStrengthList.length}} Students)">
+                        </span> -->
+                    </h2>
+                    <!-- <div ng-if="vm.CampusStrengthList.length > 0" class="header md-accent-bg" layout="row" layout-align="space-between"
+                            style="height: 68px;min-height: 68px;max-height: 68px;"> -->
+
+
+                    <!-- <span style="background-color: white;padding: 14px;"> -->
+                    <md-input-container style="margin-bottom: -30px;width: 13%;"
+                        ng-if="vm.CampusStrengthList.length > 0">
+                        <input type="text" ng-model="vm.SearchQuery"
+                            placeholder="Search on full data ({{vm.CampusStrengthList.length}} Students)">
+                    </md-input-container>
+
+                    <!-- </div> -->
+
+                </th>
+            </tr>
+            <tr id="tableHeader">
+              
+                <th class="yawar_tdBorder yawar_heading"> <b>Sr No.</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>Campus</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>Organization</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>Title(Degree)</b> </th>
+               
+                <th class="yawar_tdBorder yawar_heading"> <b>Student Name</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>Email</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>STUDENT ID</b> </th>
+                <th class="yawar_tdBorder yawar_heading"> <b>Ph No.</b> </th>
+                
+                <th class="yawar_tdBorder yawar_heading hide_div_in_print"> Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="CampusStrengthObj in  vm.CampusStrengthList | filter:vm.SearchQuery |  limitTo:vm.PageSize:vm.startOffset track by $index"
+                >
+                 
+                <td class="yawar_tdBorder">
+                    {{$index + 1}}
+                </td>
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.CampusName}}
+                </td>
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.User_SubCategoryOrganizationName}}
+                </td>
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.User_SubCategoryTitle}}
+                </td>
+                <td class="yawar_tdBorder" >
+                    {{CampusStrengthObj.StudentFirstName}} {{CampusStrengthObj.StudentLastName}}
+                </td>
+               
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.Email}}
+                </td>
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.STUDENT_ID}}
+                </td>
+                <td class="yawar_tdBorder">
+                    {{CampusStrengthObj.ContactNumber}}
+                    <span ng-if="CampusStrengthObj.ContactNumber2 != null">
+                    ({{ CampusStrengthObj.ContactNumber2}} )    
+                    </span>
+                </td>
+                 
+                <td class="hide_div_in_print">
+                    <div layout-algin="end center">
+                        <md-button ng-click="vm.GoToUserDetail( CampusStrengthObj , $index)"
+                            class="md-raised md-accent">
+                            Profile
+                        </md-button>
+                        
+                    </div>
+                </td>
+
+
+
+
+            </tr>
+
+        </tbody>
+    </table>
+
+
+
+</div>

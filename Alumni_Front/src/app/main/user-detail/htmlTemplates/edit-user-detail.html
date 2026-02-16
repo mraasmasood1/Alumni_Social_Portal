@@ -1,0 +1,863 @@
+<form name="ProfileForm">
+    <div ng-if="vm.GetUserDetailLoading == false">
+        <div id="profile">
+            <!-- HEADER -->
+            <div style="padding-bottom: 50px;" class="header md-accent-bg" layout="column" layout-align="center center"
+                layout-gt-sm="row" layout-align-gt-sm="space-between end">
+                <div class="user-info" layout="column" layout-align="center center" layout-gt-sm="row"
+                    layout-align-gt-sm="start center">
+                    <!-- <img class="profile-image avatar huge" src="assets/images/avatars/katherine.jpg"> -->
+                    <!-- <img class="profile-image avatar huge" src="assets/images/avatars/default_user.png"> -->
+
+                    <!-- <img style="width: 113px;margin-right:10px;float:right;cursor: pointer"
+                                ng-if="vm.isImageSelected" ng-src="{{vm.src}}" /> -->
+                    <!-- <img class="profile-image avatar huge" style="width: 113px;margin-right:10px;float:right;cursor: pointer"
+                     ng-src="{{vm.src}}" />
+
+                        <input onchange="angular.element(this).scope().vm.SendFormDataToServer(this)" 
+                            style="display:none" type="file" /> -->
+
+
+                    <label for="image" >
+                        <img ng-if="vm.UserObj.UserImageName != null" class="profile-image avatar huge"  
+                            style="width: 113px;margin-right:10px;float:right;cursor: pointer" ng-src="{{vm.src}}" />
+                        <img ng-if="vm.UserObj.UserImageName == null" class="profile-image avatar huge"  
+                            style="width: 113px;margin-right:10px;float:right;cursor: pointer" ng-src="assets/images/avatars/default_user.png" />
+
+                        <input onchange="angular.element(this).scope().vm.SendFormDataToServer(this)" id="image"
+                            style="display:none" type="file" />
+                    </label>
+
+                    <!-- <img class="profile-image avatar huge"
+                        style="width: 113px;margin-right:10px;float:right;cursor: pointer" ng-src="{{vm.src}}" />
+                    <input onchange="angular.element(this).scope().vm.SendFormDataToServer(this)" id="image"
+                        style="display:none" type="file" /> -->
+
+                    <div class="name">{{vm.UserObj.Email}} </div>
+
+                </div>
+
+                <!-- <div class="actions" layout="row" layout-align="end center">
+        <md-button class="md-raised md-accent" aria-label="Follow" translate="PROFILE.FOLLOW"
+                   translate-attr-aria-label="PROFILE.FOLLOW">Follow
+        </md-button>
+        <md-button class="md-raised md-primary" translate="PROFILE.SEND_MESSAGE"
+                   translate-attr-aria-label="PROFILE.SEND_MESSAGE">Send Message
+        </md-button>
+    </div> -->
+            </div>
+            <!-- / HEADER -->
+        </div>
+
+        <div layout="column" layout-gt-xs="row" flex>
+            <!-- <div style="width: 25%;float: left;" class="detail-header"> -->
+
+            <div class="detail-header" flex="100" flex-gt-xs="50">
+                <div>
+                    {{vm.UserObj.FullName}}
+                    <!-- ( {{vm.UserObj.Email}} ) -->
+                </div>
+                <div class="title secondary-text">
+                    Father : {{vm.UserObj.FATHER_NAME }}
+                </div>
+
+                <div class="title secondary-text">
+                    Student Id : {{vm.UserObj.STUDENT_ID }}
+                </div>
+                <div class="title secondary-text" ng-if="vm.UserObj.GENDER != null">
+                    Gender :
+                    <span ng-if="vm.UserObj.GENDER == 'F'">
+                        Female
+                    </span>
+                    <span ng-if="vm.UserObj.GENDER == 'M'">
+                        Male
+                    </span>
+                </div>
+                <div class="title secondary-text" ng-if="vm.UserObj.FORMB_CNIC != null">
+                    Cnic : {{vm.UserObj.FORMB_CNIC }}
+                </div>
+                <div>
+                    <span>
+                        <!-- <b> Total Amount: </b> -->
+                        <md-icon style="color: green;" md-font-icon="icon-phone">
+                        </md-icon>
+                        {{vm.UserObj.ContactNumber }}
+                        <span
+                            ng-if="vm.UserObj.ContactNumber2 > 0 && vm.UserObj.ContactNumber != vm.UserObj.ContactNumber2">
+                            {{vm.UserObj.ContactNumber2 }}
+                        </span>
+                    </span>
+                </div>
+                <div class="pt-8 pb-32" layout="column" layout-align="center center">
+                    <div class="h3 secondary-text font-weight-500"> <b> Profile Completion:
+                            {{vm.UserObj.ProfileCompletionPercentage}}% </b>
+                    </div>
+                    <!-- <md-progress-linear style="width: 85%;" class="md-warn" md-mode="buffer"
+                        value="{{vm.UserObj.ProfileCompletionPercentage}}"
+                        md-buffer-value="{{vm.UserObj.ProfileCompletionPercentage}}" ng-show="true">
+
+                    </md-progress-linear> -->
+                </div>
+                <!-- <div>
+            <span >
+                 <b> Paid Amount: </b>
+                {{vm.UserObj.PaidInstallmentAmount | number : 0}} </span>
+        </div> -->
+            </div>
+
+            <div flex="100" flex-gt-xs="45" style="margin-left: 20px;">
+                <md-icon style="cursor: pointer;"
+                    ng-click="vm.AddEditManagement( $event,false,'Skill',vm.Constants_Types.Skill__Skill.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle , null  , vm.Modules.Skill,vm.Constants_Types.Skill__Skill)"
+                    md-font-icon="icon-plus" class="name"></md-icon>
+                <md-input-container style="margin-top: -1px;width: 90%;">
+
+                    <md-chips required ng-model="vm.UserObj.SkillsList" md-autocomplete-snap
+                        md-transform-chip="vm.transformChip($chip)" md-require-match="vm.autocompleteDemoRequireMatch">
+
+                        <md-autocomplete md-selected-item="vm.selectedSkill"
+                            md-search-text="vm.DisplayedSkill.User_SubCategoryTitle"
+                            md-items="item in vm.SkillList | filter : {'User_SubCategoryTitle' : vm.DisplayedSkill.User_SubCategoryTitle}  "
+                            md-item-text="item.name" md-floating-label="Search for a Skill">
+                            <span
+                                md-highlight-text="vm.DisplayedSkill.User_SubCategoryTitle">{{item.User_SubCategoryTitle}}
+                            </span>
+                        </md-autocomplete>
+                        <md-chip-template>
+                            <span>
+                                <strong>{{$chip.User_SubCategoryTitle}}</strong>
+                                <!-- <em ng-if="$chip.Email != null">({{$chip.Email}})</em> -->
+                            </span>
+                        </md-chip-template>
+                    </md-chips>
+                </md-input-container>
+
+            </div>
+            <!-- <div style="width: 70%;float: left;" class="box arrow-left">
+        <md-icon md-font-icon=" icon-volume">
+        </md-icon>
+
+        <textarea
+            style="background-color: #00ffa1bf;border:1px solid rgba(0, 0, 0, 0.12);width:95%;margin:5px 0;padding:1%;"
+            rows="6" cols="100" required ng-model="vm.UserObj.Description"> </textarea>
+    </div> -->
+        </div>
+        <div style="clear: both;"></div>
+
+
+        <div>
+            <div layout="column" layout-gt-xs="row" flex>
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">Present Address
+                            <span ng-if="vm.UserObj.ClientList.length > 0"> ({{vm.UserObj.ClientList.length}})
+                            </span>
+                        </h2>
+                    </div>
+
+                    <div layout="column" layout-gt-xs="row" flex>
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <label>Country</label>
+
+                            <md-select name="presentaddresscountry"
+                                ng-model="vm.UserObj.presentAddressObj.PresentAddressCountryObj"
+                                ng-model-options="{trackBy: '$value.CountryID'}">
+                                <md-option ng-repeat="country in vm.CountryList" ng-value="country">
+                                    {{country.CountryTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.presentAddressObj.PresentAddressCountryObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'State for ' + vm.UserObj.presentAddressObj.PresentAddressCountryObj.CountryTitle,vm.UserObj.presentAddressObj.PresentAddressCountryObj.CountryID,vm.Modules.State )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>States</label>
+
+                            <md-select name="presentaddressstate"
+                                ng-disabled="vm.UserObj.presentAddressObj.PresentAddressCountryObj == null"
+                                ng-model="vm.UserObj.presentAddressObj.PresentAddressStateObj"
+                                ng-model-options="{trackBy: '$value.StateID'}">
+                                <md-option
+                                    ng-if="state.CountryID == vm.UserObj.presentAddressObj.PresentAddressCountryObj.CountryID"
+                                    ng-repeat="state in vm.StateList" ng-value="state">
+                                    {{state.StateTitle}}
+                                </md-option>
+                            </md-select>
+
+                        </md-input-container>
+
+                    </div>
+                    <div layout="column" layout-gt-xs="row" flex>
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.presentAddressObj.PresentAddressStateObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'City for ' + vm.UserObj.presentAddressObj.PresentAddressStateObj.StateTitle,vm.UserObj.presentAddressObj.PresentAddressStateObj.StateID,vm.Modules.City )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>City</label>
+                            <md-select ng-disabled="vm.UserObj.presentAddressObj.PresentAddressStateObj  == null"
+                                name="presentaddressCity" type="number"
+                                ng-model="vm.UserObj.presentAddressObj.PresentAddressCityObj"
+                                ng-model-options="{trackBy: '$value.CityID'}">
+                                <md-option
+                                    ng-if="city.StateID == vm.UserObj.presentAddressObj.PresentAddressStateObj.StateID"
+                                    ng-repeat="city in  vm.CityList" ng-value="city">
+                                    {{city.Title}}
+                                </md-option>
+
+                            </md-select>
+
+                        </md-input-container>
+
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.presentAddressObj.PresentAddressCityObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'Area For ' + vm.UserObj.presentAddressObj.PresentAddressCityObj.Title,vm.UserObj.presentAddressObj.PresentAddressCityObj.CityID,vm.Modules.Area )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>Area</label>
+                            <md-select ng-disabled="vm.UserObj.presentAddressObj.PresentAddressCityObj  == null"
+                                name="presentaddressArea" type="number"
+                                ng-model="vm.UserObj.presentAddressObj.PresentAddressAreaObj"
+                                ng-model-options="{trackBy: '$value.AreaID'}">
+                                <md-option
+                                    ng-if="Area.CityID == vm.UserObj.presentAddressObj.PresentAddressCityObj.CityID"
+                                    ng-repeat="Area in  vm.AreList" ng-value="Area">
+                                    {{Area.Title}}
+                                </md-option>
+
+                            </md-select>
+                        </md-input-container>
+                    </div>
+                    <!-- <div layout="column" layout-gt-xs="row" flex>
+                <md-autocomplete md-input-name="SelectedArea"
+                    ng-disabled="vm.UserObj.presentAddressObj.PresentAddressCityObj.CityID  == null"
+                     md-selected-item="vm.presentAddressObj.PresentAddressAreaObj"
+                        md-search-text="vm.AreaQuery"
+                        md-items="Area in vm.AreList | filter : {'Title' :vm.AreaQuery}  "
+                        md-item-text="Area.Title" md-require-match md-floating-label="Area">
+                        <md-item-template >
+                            <span md-highlight-text="vm.AreaQuery">{{Area.Title}}</span>
+                        </md-item-template>
+
+                    </md-autocomplete>
+
+
+
+            </div> -->
+                    <div layout="column" layout-gt-xs="row" flex>
+                        <md-input-container flex="100">
+
+                            <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                            <label>Present Street Address</label>
+                            <input type="text" required name="FirstName"
+                                ng-model="vm.UserObj.presentAddressObj.PresentStreetAddress">
+
+
+                        </md-input-container>
+
+                    </div>
+
+                </div>
+
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">Permanent Address
+                            <span ng-if="vm.UserObj.ClientList.length > 0"> ({{vm.UserObj.ClientList.length}})
+                            </span>
+                        </h2>
+                    </div>
+
+                    <div layout="column" layout-gt-xs="row" flex>
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <label>Country</label>
+
+                            <md-select name="permanentaddresscountry"
+                                ng-model="vm.UserObj.permanentAddressObj.PermanentAddressCountryObj"
+                                ng-model-options="{trackBy: '$value.CountryID'}">
+                                <md-option ng-repeat="country in vm.CountryList" ng-value="country">
+                                    {{country.CountryTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.permanentAddressObj.PermanentAddressCountryObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'State for ' + vm.UserObj.permanentAddressObj.PermanentAddressCountryObj.CountryTitle,vm.UserObj.permanentAddressObj.PermanentAddressCountryObj.CountryID,vm.Modules.State )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>States</label>
+
+                            <md-select name="permanentaddressstate"
+                                ng-disabled="vm.UserObj.permanentAddressObj.PermanentAddressCountryObj == null"
+                                ng-model="vm.UserObj.permanentAddressObj.PermanentAddressStateObj"
+                                ng-model-options="{trackBy: '$value.StateID'}">
+                                <md-option
+                                    ng-if="state.CountryID == vm.UserObj.permanentAddressObj.PermanentAddressCountryObj.CountryID"
+                                    ng-repeat="state in vm.StateList" ng-value="state">
+                                    {{state.StateTitle}}
+                                </md-option>
+                            </md-select>
+
+                        </md-input-container>
+
+                    </div>
+                    <div layout="column" layout-gt-xs="row" flex>
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.permanentAddressObj.PermanentAddressStateObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'City for ' + vm.UserObj.permanentAddressObj.PermanentAddressStateObj.StateTitle,vm.UserObj.permanentAddressObj.PermanentAddressStateObj.StateID,vm.Modules.City )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>City</label>
+                            <md-select ng-disabled="vm.UserObj.permanentAddressObj.PermanentAddressStateObj  == null"
+                                name="permanentaddressCity" type="number"
+                                ng-model="vm.UserObj.permanentAddressObj.PermanentAddressCityObj"
+                                ng-model-options="{trackBy: '$value.CityID'}">
+                                <md-option
+                                    ng-if="city.StateID == vm.UserObj.permanentAddressObj.PermanentAddressStateObj.StateID"
+                                    ng-repeat="city in  vm.CityList" ng-value="city">
+                                    {{city.Title}}
+                                </md-option>
+
+                            </md-select>
+
+                        </md-input-container>
+
+
+                        <md-input-container flex="100" flex-gt-xs="50">
+                            <md-icon ng-if="vm.UserObj.permanentAddressObj.PermanentAddressCityObj != null"
+                                style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false,'Area For ' + vm.UserObj.permanentAddressObj.PermanentAddressCityObj.Title,vm.UserObj.permanentAddressObj.PermanentAddressCityObj.CityID,vm.Modules.Area )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>Area</label>
+                            <md-select ng-disabled="vm.UserObj.permanentAddressObj.PermanentAddressCityObj  == null"
+                                name="permanentaddressArea" type="number"
+                                ng-model="vm.UserObj.permanentAddressObj.PermanentAddressAreaObj"
+                                ng-model-options="{trackBy: '$value.AreaID'}">
+                                <md-option
+                                    ng-if="Area.CityID == vm.UserObj.permanentAddressObj.PermanentAddressCityObj.CityID"
+                                    ng-repeat="Area in  vm.AreList" ng-value="Area">
+                                    {{Area.Title}}
+                                </md-option>
+
+                            </md-select>
+                        </md-input-container>
+                    </div>
+                    <!-- <div layout="column" layout-gt-xs="row" flex>
+                <md-autocomplete md-input-name="SelectedArea"
+                    ng-disabled="vm.UserObj.permanentAddressObj.PermanentAddressCityObj.CityID  == null"
+                     md-selected-item="vm.permanentAddressObj.PermanentAddressAreaObj"
+                        md-search-text="vm.AreaQuery"
+                        md-items="Area in vm.AreList | filter : {'Title' :vm.AreaQuery}  "
+                        md-item-text="Area.Title" md-require-match md-floating-label="Area">
+                        <md-item-template >
+                            <span md-highlight-text="vm.AreaQuery">{{Area.Title}}</span>
+                        </md-item-template>
+
+                    </md-autocomplete>
+
+
+
+            </div> -->
+                    <div layout="column" layout-gt-xs="row" flex>
+                        <md-input-container flex="100">
+
+                            <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                            <label>Permanent Street Address</label>
+                            <input type="text" required name="FirstName"
+                                ng-model="vm.UserObj.permanentAddressObj.PermanentStreetAddress">
+
+
+                        </md-input-container>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+        <div>
+            <div layout="column" layout-gt-xs="row" flex>
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">
+                            <!-- <md-icon style="cursor: pointer;" ng-click="vm.AddMore( vm.Constants_Types.Academics__School )"
+                        md-font-icon="icon-plus" class="name"></md-icon> -->
+                            School Info
+                            <span ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0">
+                                ({{vm.UserObj.Academics__SchoolInfoList.length}}) </span>
+                            <md-button ng-if="vm.UserObj.Academics__SchoolInfoList.length == 0"
+                                ng-click="vm.AddMore( vm.Constants_Types.Academics__School )"
+                                class="md-accent md-raised">
+                                Add <span ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0"> More </span>
+                            </md-button>
+
+                        </h2>
+
+                    </div>
+                    <div ng-repeat="obj_Info in vm.UserObj.Academics__SchoolInfoList">
+                        <!-- {{$index + 1}}. -->
+                        <div ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <label>School</label>
+                                <md-icon style="cursor: pointer;"
+                                    ng-click="vm.AddEditManagement( $event,false,'School',vm.Constants_Types.Academics__School.SubCategoryID,vm.Modules.OraganizationOrInstitute,obj_Info,vm.Modules.School )"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <md-select name="presentaddresscountry" required
+                                    ng-model="obj_Info.User_SubCategoryOrganizationObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                                    <md-option ng-repeat="School in vm.SchoolList" ng-value="School">
+                                        {{School.User_SubCategoryOrganizationName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <md-icon style="cursor: pointer;"
+                                    ng-if="obj_Info.User_SubCategoryOrganizationObj != null"
+                                    ng-click="vm.AddEditManagement( $event,false,'Degree',vm.Constants_Types.Academics__School.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle ,obj_Info,vm.Modules.SchoolDegree)"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <label>Degree</label>
+
+                                <md-select name="presentaddressstate" required
+                                    ng-disabled="obj_Info.User_SubCategoryOrganizationObj == null"
+                                    ng-model="obj_Info.User_SubCategoryTitleObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                                    <md-option ng-repeat="SchoolDegree in vm.SchoolDegreesList" ng-value="SchoolDegree">
+                                        {{SchoolDegree.User_SubCategoryTitle}}
+                                    </md-option>
+                                </md-select>
+
+                            </md-input-container>
+
+                        </div>
+                        <div ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>Start Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.StartDate"
+                                    md-placeholder="Start Date">
+                                </md-datepicker>
+
+                            </md-input-container>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>End Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.EndDate"
+                                    md-placeholder="End Date">
+                                </md-datepicker>
+                            </md-input-container>
+                        </div>
+
+                        <div ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+                            <md-input-container flex="100">
+
+                                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                                <label>Description</label>
+                                <input type="text" name="User_SubCategoryDescription"
+                                    ng-model="obj_Info.User_SubCategoryDescription">
+                            </md-input-container>
+
+                        </div>
+                        <div style="text-align: center;">
+                            <md-button ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0"
+                                ng-click="vm.Remove( $index , vm.Constants_Types.Academics__School )"
+                                class="md-accent md-raised">
+                                Remove
+                            </md-button>
+                        </div>
+                        <div ng-if="$index < vm.UserObj.Academics__SchoolInfoList.length - 1" class="y_custom_line">
+                        </div>
+
+                    </div>
+                    <div style="text-align: center;">
+                        <md-button ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0"
+                            ng-click="vm.AddMore( vm.Constants_Types.Academics__School )" class="md-accent md-raised">
+                            Add <span ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0"> More </span>
+                        </md-button>
+
+                    </div>
+                </div>
+
+
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">
+                            <!-- <md-icon style="cursor: pointer;" ng-click="vm.AddMore( vm.Constants_Types.Academics__College )"
+                        md-font-icon="icon-plus" class="name"></md-icon> -->
+                            College Info
+                            <span ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0">
+                                ({{vm.UserObj.Academics__CollegeInfoList.length}}) </span>
+                            <md-button ng-if="vm.UserObj.Academics__CollegeInfoList.length == 0"
+                                ng-click="vm.AddMore( vm.Constants_Types.Academics__College )"
+                                class="md-accent md-raised">
+                                Add <span ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0"> More </span>
+                            </md-button>
+
+                        </h2>
+
+                    </div>
+                    <div ng-repeat="obj_Info in vm.UserObj.Academics__CollegeInfoList">
+                        <!-- {{$index + 1}}. -->
+                        <div ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <label>College</label>
+                                <md-icon style="cursor: pointer;"
+                                    ng-click="vm.AddEditManagement( $event,false,'College',vm.Constants_Types.Academics__College.SubCategoryID,vm.Modules.OraganizationOrInstitute,obj_Info,vm.Modules.College )"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <md-select name="presentaddresscountry" required
+                                    ng-model="obj_Info.User_SubCategoryOrganizationObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                                    <md-option ng-repeat="College in vm.CollegeList" ng-value="College">
+                                        {{College.User_SubCategoryOrganizationName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <md-icon style="cursor: pointer;"
+                                    ng-if="obj_Info.User_SubCategoryOrganizationObj != null"
+                                    ng-click="vm.AddEditManagement( $event,false,'Degree',vm.Constants_Types.Academics__College.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle ,obj_Info,vm.Modules.CollegeDegree)"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <label>Degree</label>
+
+                                <md-select name="presentaddressstate" required
+                                    ng-disabled="obj_Info.User_SubCategoryOrganizationObj == null"
+                                    ng-model="obj_Info.User_SubCategoryTitleObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                                    <md-option ng-repeat="CollegeDegree in vm.CollegeDegreesList"
+                                        ng-value="CollegeDegree">
+                                        {{CollegeDegree.User_SubCategoryTitle}}
+                                    </md-option>
+                                </md-select>
+
+                            </md-input-container>
+
+                        </div>
+                        <div ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>Start Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.StartDate"
+                                    md-placeholder="Start Date">
+                                </md-datepicker>
+
+                            </md-input-container>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>End Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.EndDate"
+                                    md-placeholder="End Date">
+                                </md-datepicker>
+                            </md-input-container>
+                        </div>
+
+                        <div ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0" layout="column" layout-gt-xs="row"
+                            flex>
+                            <md-input-container flex="100">
+
+                                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                                <label>Description</label>
+                                <input type="text" name="User_SubCategoryDescription"
+                                    ng-model="obj_Info.User_SubCategoryDescription">
+                            </md-input-container>
+
+                        </div>
+                        <div style="text-align: center;">
+                            <md-button ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0"
+                                ng-click="vm.Remove( $index , vm.Constants_Types.Academics__College )"
+                                class="md-accent md-raised">
+                                Remove
+                            </md-button>
+                        </div>
+                        <div ng-if="$index < vm.UserObj.Academics__CollegeInfoList.length - 1" class="y_custom_line">
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <md-button ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0"
+                            ng-click="vm.AddMore( vm.Constants_Types.Academics__College )" class="md-accent md-raised">
+                            Add <span ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0"> More </span>
+                        </md-button>
+                    </div>
+                </div>
+
+            </div>
+            <div layout="column" layout-gt-xs="row" flex>
+
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">
+                            <!-- <md-icon style="cursor: pointer;" ng-click="vm.AddMore( vm.Constants_Types.Academics__University )"
+                        md-font-icon="icon-plus" class="name"></md-icon> -->
+                            University Info
+                            <span ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0">
+                                ({{vm.UserObj.Academics__UniversityInfoList.length}}) </span>
+                            <md-button ng-if="vm.UserObj.Academics__UniversityInfoList.length == 0"
+                                ng-click="vm.AddMore( vm.Constants_Types.Academics__University )"
+                                class="md-accent md-raised">
+                                Add <span ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0"> More </span>
+                            </md-button>
+
+                        </h2>
+
+                    </div>
+                    <div ng-repeat="obj_Info in vm.UserObj.Academics__UniversityInfoList">
+                        <!-- {{$index + 1}}. -->
+                        <div ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0" layout="column"
+                            layout-gt-xs="row" flex>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <label>University</label>
+                                <md-icon style="cursor: pointer;"
+                                    ng-click="vm.AddEditManagement( $event,false,'University',vm.Constants_Types.Academics__University.SubCategoryID,vm.Modules.OraganizationOrInstitute,obj_Info,vm.Modules.University )"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <md-select name="presentaddresscountry" required
+                                    ng-model="obj_Info.User_SubCategoryOrganizationObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                                    <md-option ng-repeat="University in vm.UniversityList" ng-value="University">
+                                        {{University.User_SubCategoryOrganizationName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+                                <md-icon style="cursor: pointer;"
+                                    ng-if="obj_Info.User_SubCategoryOrganizationObj != null"
+                                    ng-click="vm.AddEditManagement( $event,false,'Degree',vm.Constants_Types.Academics__University.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle ,obj_Info,vm.Modules.UniversityDegree)"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <label>Degree</label>
+
+                                <md-select name="presentaddressstate" required
+                                    ng-disabled="obj_Info.User_SubCategoryOrganizationObj == null"
+                                    ng-model="obj_Info.User_SubCategoryTitleObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                                    <md-option ng-repeat="UniversityDegree in vm.UniversityDegreesList"
+                                        ng-value="UniversityDegree">
+                                        {{UniversityDegree.User_SubCategoryTitle}}
+                                    </md-option>
+                                </md-select>
+
+                            </md-input-container>
+
+                        </div>
+                        <div ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0" layout="column"
+                            layout-gt-xs="row" flex>
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>Start Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.StartDate"
+                                    md-placeholder="Start Date">
+                                </md-datepicker>
+
+                            </md-input-container>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>End Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.EndDate"
+                                    md-placeholder="End Date">
+                                </md-datepicker>
+                            </md-input-container>
+                        </div>
+
+                        <div ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0" layout="column"
+                            layout-gt-xs="row" flex>
+                            <md-input-container flex="100">
+
+                                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                                <label>Description</label>
+                                <input type="text" name="User_SubCategoryDescription"
+                                    ng-model="obj_Info.User_SubCategoryDescription">
+                            </md-input-container>
+
+                        </div>
+                        <div style="text-align: center;">
+                            <md-button ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0"
+                                ng-click="vm.Remove( $index , vm.Constants_Types.Academics__University )"
+                                class="md-accent md-raised">
+                                Remove
+                            </md-button>
+                        </div>
+                        <div ng-if="$index < vm.UserObj.Academics__UniversityInfoList.length - 1" class="y_custom_line">
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <md-button ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0"
+                            ng-click="vm.AddMore( vm.Constants_Types.Academics__University )"
+                            class="md-accent md-raised">
+                            Add <span ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0"> More </span>
+                        </md-button>
+                    </div>
+                </div>
+
+                <div class="white-bg custom-section" flex="100" flex-gt-xs="50">
+
+                    <div class="custom-heading center">
+                        <!-- <h3></h3> -->
+                        <h2 class="custom-title">
+                            <!-- <md-icon style="cursor: pointer;" ng-click="vm.AddMore( vm.Constants_Types.Job__Job )"
+                        md-font-icon="icon-plus" class="name"></md-icon> -->
+                            Job Info
+                            <span ng-if="vm.UserObj.JobList.length > 0">
+                                ({{vm.UserObj.JobList.length}}) </span>
+                            <md-button ng-if="vm.UserObj.JobList.length == 0"
+                                ng-click="vm.AddMore( vm.Constants_Types.Job__Job )" class="md-accent md-raised">
+                                Add <span ng-if="vm.UserObj.JobList.length > 0"> More </span>
+                            </md-button>
+
+                        </h2>
+
+                    </div>
+                    <div ng-repeat="obj_Info in vm.UserObj.JobList">
+                        <!-- {{$index + 1}}. -->
+                        <div ng-if="vm.UserObj.JobList.length > 0" layout="column" layout-gt-xs="row" flex>
+
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <md-icon style="cursor: pointer;"
+                                    ng-click="vm.AddEditManagement( $event,false,'Organization',vm.Constants_Types.Job__Job.SubCategoryID,vm.Modules.OraganizationOrInstitute,obj_Info,vm.Modules.Job )"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+
+                                <label>Organization</label>
+                                <md-select required name="JobObj" ng-model="obj_Info.User_SubCategoryOrganizationObj"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                                    <md-option ng-repeat="OrganizationJob in vm.JobList" ng-value="OrganizationJob">
+                                        {{OrganizationJob.User_SubCategoryOrganizationName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <md-icon style="cursor: pointer;"
+                                    ng-click="vm.AddEditManagement( $event,false,'Organization',vm.Constants_Types.Job__Job.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle,obj_Info,vm.Modules.JobDegree )"
+                                    md-font-icon="icon-plus" class="name"></md-icon>
+                                <label>Job Title</label>
+                                <md-select required name="JobObj" ng-model="obj_Info.User_SubCategoryTitleObj"
+                                    ng-disabled="obj_Info.User_SubCategoryOrganizationObj == null"
+                                    ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                                    <md-option ng-repeat="OrganizationJobDegree in vm.JobDegreeList"
+                                        ng-value="OrganizationJobDegree">
+                                        {{OrganizationJobDegree.User_SubCategoryTitle}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+
+
+
+
+                            <!--
+                    <md-input-container flex="100" flex-gt-xs="50">
+                        <md-icon style="cursor: pointer;" ng-if="obj_Info.User_SubCategoryOrganizationObj != null"
+                            ng-click="vm.AddEditManagement( $event,false,'Degree',vm.Constants_Types.Job__Job.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle ,obj_Info)"
+                            md-font-icon="icon-plus" class="name"></md-icon>
+                        <label>Degree</label>
+
+                        <md-select name="presentaddressstate"
+                            ng-disabled="obj_Info.User_SubCategoryOrganizationObj == null"
+                            ng-model="obj_Info.User_SubCategoryTitleObj"
+                            ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                            <md-option ng-repeat="OrganizationDegree in vm.OrganizationDegreesList" ng-value="OrganizationDegree">
+                                {{OrganizationDegree.User_SubCategoryTitle}}
+                            </md-option>
+                        </md-select>
+
+                    </md-input-container>
+                        -->
+                        </div>
+                        <div ng-if="vm.UserObj.JobList.length > 0" layout="column" layout-gt-xs="row" flex>
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>Start Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.StartDate"
+                                    md-placeholder="Start Date">
+                                </md-datepicker>
+
+                            </md-input-container>
+
+                            <md-input-container flex="100" flex-gt-xs="50">
+
+                                <label>End Date</label>
+                                <md-datepicker class="birthday-input" ng-model="obj_Info.EndDate"
+                                    md-placeholder="End Date">
+                                </md-datepicker>
+                            </md-input-container>
+                        </div>
+
+                        <div ng-if="vm.UserObj.JobList.length > 0" layout="column" layout-gt-xs="row" flex>
+                            <md-input-container flex="100">
+
+                                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                                <label>Description</label>
+                                <input type="text" name="User_SubCategoryDescription"
+                                    ng-model="obj_Info.User_SubCategoryDescription">
+                            </md-input-container>
+
+                        </div>
+                        <div style="text-align: center;">
+                            <md-button ng-if="vm.UserObj.JobList.length > 0"
+                                ng-click="vm.Remove( $index , vm.Constants_Types.Job__Job )"
+                                class="md-accent md-raised">
+                                Remove
+                            </md-button>
+                        </div>
+                        <div ng-if="$index < vm.UserObj.JobList.length - 1" class="y_custom_line"> </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <md-button ng-if="vm.UserObj.JobList.length > 0"
+                            ng-click="vm.AddMore( vm.Constants_Types.Job__Job )" class="md-accent md-raised">
+                            Add <span ng-if="vm.UserObj.JobList.length > 0"> More </span>
+                        </md-button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div style="text-align: center;">
+                <md-button ng-disabled="ProfileForm.$invalid ||  vm.UpdateUserLoading == true"
+                    ng-click="vm.UpdateUserByUserIdAndAspUserId()" class="md-accent md-raised">
+                    Submit
+                </md-button>
+                <md-progress-circular ng-if="vm.UpdateUserLoading == true" class="md-accent md-hue-3"
+                    md-diameter="25px">
+                </md-progress-circular>
+            </div>
+
+
+        </div>
+
+
+    </div>
+</form>

@@ -1,0 +1,52 @@
+<!-- SIDENAV HEADER -->
+<div class="header" layout="column" layout-align="space-between">
+    <div style="margin-top: 25px;" class="logo" layout="row" layout-align="start center">
+        <span class="logo-icon">
+            <md-icon md-font-icon="icon-people" class="s24 white-fg"></md-icon>
+        </span>
+        <span class="logo-text white-fg" style="font-size: 15px;margin-left: 15px;"> Students </span>
+    </div>
+</div>
+<!-- / SIDENAV HEADER -->
+
+<!-- SIDENAV CONTENT -->
+<md-content class="content" flex ms-scroll>
+
+    <!-- <div class="add-task-button">
+        <md-button class="md-accent md-raised" ng-click="vm.addEditUser($event,{},null,false)" aria-label="ADD User">
+            ADD User
+        </md-button>
+    </div> -->
+    <div class="navigation-simple" layout="column">
+        <md-button class="item" aria-label="All Users" ng-click="vm.GetUsers(null)">
+            <div layout="row" layout-align="start center">
+                <md-icon md-font-icon="icon-view-headline" class="s16"></md-icon>
+                <span class="title"> All Users</span>
+            </div>
+        </md-button>
+
+        <div class="item subheader">
+            Filters
+        </div>
+
+        <md-button class="tag item"
+            ng-style="{ 'background-color' : ( UserType.IsFilterSelected == true ? 'lightblue' : '' ) }"
+            ng-click="vm.GetUsers(UserType)"
+             ng-if="UserType.Id != vm.Constant_User_Types.Admin.TypeId"
+            ng-repeat="UserType in vm.UserTypeList">
+
+            <md-icon md-font-icon="icon-label" class="s16" style="color:rgb(0, 145, 234)"></md-icon>
+            <span class="title">
+                 {{UserType.Title}}
+            </span>
+        </md-button>
+
+
+
+
+
+
+    </div>
+
+</md-content>
+<!-- / SIDENAV CONTENT -->

@@ -1,0 +1,161 @@
+<!-- DIALOG -->
+<md-dialog style="width: 70%;" class="AddEditPosts-dialog" aria-label="New Task">
+    <form name="PostForm" class="md-inline-form" novalidate>
+        <!-- DIALOG TOOLBAR -->
+        <md-toolbar class="md-accent md-tall" layout="column">
+            <!-- TOOLBAR TOP -->
+            <div class="md-toolbar-tools md-toolbar-tools-top" layout="row" layout-align="space-between center">
+                <span style="margin-left: 46%;" class="title">{{vm.AddOrEditTitle}} Post</span>
+                <md-button class="md-icon-button" ng-click="vm.closeDialog()" aria-label="Close dialog" translate
+                    translate-attr-aria-label="CONTACTS.CLOSE_DIALOG">
+                    <md-icon md-font-icon="icon-close"></md-icon>
+                </md-button>
+            </div>
+            <!-- / TOOLBAR TOP -->
+            <!-- TOOLBAR MIDDLE -->
+            <div class="md-toolbar-tools md-toolbar-tools-middle" flex layout="column" layout-align="center center">
+                <div layout="column" layout-align="center center">
+
+
+                    <div class="contact-name">
+                        <span style="font-size:16px">{{vm.currentLoggedInUser.FirstName }} </span>
+                    </div>
+                </div>
+            </div>
+        </md-toolbar>
+        <!-- / DIALOG TOOLBAR -->
+        <!--Progress Linear-->
+        <md-progress-linear ng-if=Loading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+        <!-- DIALOG CONTENT -->
+        <md-dialog-content ms-scroll>
+            <header style="height: 41px;background-color:#595959" class="md-accent-bg">
+                <div layout="row" layout-align="center center" style="padding-top:10px" class="title ng-scope">Post
+                    Information</div>
+            </header>
+
+            <md-input-container style="width: 45%;">
+                <label>Post Type</label>
+                <md-select name="PostType" ng-model="vm.SelectedPostType" ng-change="vm.Postypechanged()">
+                    <md-option ng-repeat="PostType in vm.PostTypeList" ng-value="PostType">
+                     {{PostType.SubCategoryTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <!-- <md-input-container style="width: 45%;">
+                <label>Post Level</label>
+                <md-select ng-change="vm.ConstantTypechanged()" name="OrganizationLevel"
+                    ng-model="vm.SelectedConstants_Type">
+                    <md-option ng-value="vm.Constants_Types.Academics__School">
+                        School
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Academics__College">
+                        College
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Academics__University">
+                        University
+                    </md-option>
+                    <md-option ng-value="vm.Constants_Types.Job__Job">
+                        Job
+                    </md-option>
+                </md-select>
+            </md-input-container> -->
+
+            <div class="white-bg custom-section" flex="100" >
+
+               
+                <div >
+                   
+                    <div  layout="column"
+                        layout-gt-xs="row" flex>
+
+                        <md-input-container ng-if="vm.SelectedPostType.IsOrganizationApplied"
+                         flex="100" flex-gt-xs="50">
+                            <label>Organization</label>
+                            <md-icon style="cursor: pointer;"
+                                ng-click="vm.AddEditManagement( $event,false, ' Organization For ' + vm.SelectedPostType.SubCategoryTitle ,vm.SelectedPostType.SubCategoryID,vm.Modules.OraganizationOrInstitute,vm.obj_Info )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <md-select name="presentaddresscountry"
+                                ng-model="vm.obj_Info.User_SubCategoryOrganizationObj"
+                                ng-model-options="{trackBy: '$value.User_SubCategoryOrganizationID'}">
+                                <md-option ng-repeat="School in vm.SchoolList" ng-value="School">
+                                    {{School.User_SubCategoryOrganizationName}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+
+                        <md-input-container ng-if="vm.SelectedPostType.IsEntityTitleApplied"  flex="100" flex-gt-xs="50">
+                            <md-icon style="cursor: pointer;"
+                                ng-if="vm.obj_Info.User_SubCategoryOrganizationObj != null"
+                                ng-click="vm.AddEditManagement( $event,false, ' Title For ' + vm.SelectedPostType.SubCategoryTitle ,vm.SelectedPostType.SubCategoryID,vm.Modules.DegreeOrJobOrSkillTitle,vm.obj_Info )"
+                                md-font-icon="icon-plus" class="name"></md-icon>
+                            <label>Title</label>
+
+                            <md-select name="presentaddressstate"
+                                ng-disabled="vm.obj_Info.User_SubCategoryOrganizationObj == null"
+                                ng-model="vm.obj_Info.User_SubCategoryTitleObj"
+                                ng-model-options="{trackBy: '$value.User_SubCategoryTitleID'}">
+                                <md-option ng-repeat="Degree in vm.DegreesList" ng-value="Degree">
+                                    {{Degree.User_SubCategoryTitle}}
+                                </md-option>
+                            </md-select>
+
+                        </md-input-container>
+
+                    </div>
+                    <div  layout="column" layout-gt-xs="row" flex >
+                        <md-input-container flex="100" flex-gt-xs="50" ng-if="vm.SelectedPostType.IsStartDateApplied == true">
+
+                            <label>Start Date</label>
+                            <md-datepicker class="birthday-input" ng-model="vm.obj_Info.StartDate"
+                                md-placeholder="Start Date">
+                            </md-datepicker>
+
+                        </md-input-container>
+
+                        <md-input-container flex="100" flex-gt-xs="50"  ng-if="vm.SelectedPostType.IsEndDateApplied == true">
+
+                            <label>End Date</label>
+                            <md-datepicker class="birthday-input" ng-model="vm.obj_Info.EndDate"
+                                md-placeholder="End Date">
+                            </md-datepicker>
+                        </md-input-container>
+                    </div>
+
+                    <div  layout="column"
+                        layout-gt-xs="row" flex>
+                        <md-input-container flex="100">
+
+                            <!-- <md-icon md-font-icon="icon-account" class="name"></md-icon> -->
+                            <label>Detail</label>
+
+                            <textarea style="border:1px solid rgba(0, 0, 0, 0.12);width:98%;margin:5px 0;padding:1%;" rows="3"
+                        cols="100" required ng-model="vm.obj_Info.User_SubCategoryDescription"> </textarea>
+
+                          
+                        </md-input-container>
+
+                    </div>
+                   
+                </div>
+               
+            </div>
+           
+
+        
+        </md-dialog-content>
+        <!-- / DIALOG CONTENT -->
+        <!-- DIALOG ACTIONS -->
+        <md-dialog-actions layout="row" layout-align="space-between center">
+            <div layout="row" layout-align="start center">
+                <md-button type="submit" ng-click="vm.AddUserSubCategory()" ng-disabled="PostForm.$invalid"
+                    class="send-button md-accent md-raised">
+                    {{vm.AddOrEditTitle}}
+                </md-button>
+            </div>
+        </md-dialog-actions>
+        <!-- / DIALOG ACTIONS -->
+    </form>
+</md-dialog>
+<!-- / DIALOG -->

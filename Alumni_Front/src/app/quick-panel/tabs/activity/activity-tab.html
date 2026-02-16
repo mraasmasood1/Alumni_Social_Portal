@@ -1,0 +1,35 @@
+<md-list class="friends">
+
+    <md-list-item style="background-color:{{activity.backgroundColor}};border-bottom: 1px solid rgba(0, 0, 0, 0.08);" class="contact md-3-line" ng-repeat="activity in vm.activityLoglst" ng-click="vm.viewNotification(activity,$event)">
+        <img ng-src="{{vm.activityPicturePath + activity.DisplayPicture}}" class="md-avatar" alt="{{activity.FirstName}}" />
+        <div class="md-list-item-text">
+            <p style="color:black">{{activity.Statement}}</p>
+            <p class="last-message"><img style="height:16px;width:16px;margin-top:1px" ng-src="{{vm.icon + activity.Icon}}" /> {{ activity.AddedDateTime | altDate }}</p>
+        </div>
+    </md-list-item>
+
+
+</md-list>
+<div style="text-align:center;color:lightgray;font-size:12px">
+    {{vm.noMoreData}}
+</div>
+
+<md-list class="stats">
+    <!--<md-subheader class="md-no-sticky">
+        <span translate="QUICKPANEL.USER_STATS">User Stats</span>
+    </md-subheader>-->
+
+    <div ng-if="vm.ShowActiviyLoader" class="container " ng-class="{'visible' : !vm.activated}">
+        <md-progress-linear class="md-accent" md-mode="query"></md-progress-linear>
+        <!-- <div class="bottom-block">
+            <label class="title" style="color:#c2c3c4">Getting activities...</label>
+        </div> -->
+    </div>
+
+    <section ng-hide="vm.hideLoadMoreBtn" layout="column">
+        <div layout="row" style="width: 100%">
+            <md-button ng-click="vm.loadNextNotifications()" flex>load more</md-button>
+        </div>
+    </section>
+
+</md-list>

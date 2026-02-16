@@ -1,0 +1,444 @@
+<form name="ProfileForm">
+    <div ng-if="vm.GetUserDetailLoading == false">
+        <div id="profile">
+            <!-- HEADER -->
+            <div style="padding-bottom: 50px;" class="header md-accent-bg" layout="column" layout-align="center center"
+                layout-gt-sm="row" layout-align-gt-sm="space-between end">
+                <div class="user-info" layout="column" layout-align="center center" layout-gt-sm="row"
+                    layout-align-gt-sm="start center">
+                    <!-- <img class="profile-image avatar huge" src="assets/images/avatars/katherine.jpg"> -->
+                    <!-- <img class="profile-image avatar huge" src="assets/images/avatars/default_user.png"> -->
+                    <img class="profile-image avatar huge"
+                            style="width: 113px;margin-right:10px;float:right" ng-src="{{vm.src}}" />
+                    
+
+                    <div class="name">{{vm.UserObj.Email}} </div>
+
+                </div>
+
+
+            </div>
+            <!-- / HEADER -->
+        </div>
+
+        <div layout="row" layout-wrap style="margin-top: 35px;">
+
+            <div class="about-tab" layout="column" flex="100" flex-gt-sm="50" flex-gt-md="65">
+                <div class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">General Information</div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">Name</div>
+                            <div class="info">{{vm.UserObj.FullName}} </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">Email</div>
+                            <div class="info">{{vm.UserObj.Email}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Father </div>
+                            <div class="info">{{vm.UserObj.FATHER_NAME }} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Student Id</div>
+                            <div class="info">{{vm.UserObj.STUDENT_ID }} </div>
+                        </div>
+
+                        <div class="info-line" ng-if="vm.UserObj.GENDER != null">
+                            <div class="title">Gender </div>
+                            <div class="info">
+                                <span ng-if="vm.UserObj.GENDER == 'F'">
+                                    Female
+                                </span>
+                                <span ng-if="vm.UserObj.GENDER == 'M'">
+                                    Male
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="info-line" ng-if="vm.UserObj.FORMB_CNIC != null">
+                            <div class="title">Cnic </div>
+                            <div class="info">{{vm.UserObj.FORMB_CNIC}} </div>
+                        </div>
+                        <!-- <div class="info-line" ng-if="vm.UserObj.FORMB_CNIC != null">
+                            <div class="title" >Profile Completion </div>
+                            <div class="info">{{vm.UserObj.ProfileCompletionPercentage}}% </div>
+                        </div> -->
+
+                        <div class="info-line" ng-if="vm.UserObj.FORMB_CNIC != null">
+                            <div class="title">Ph. No. </div>
+                            <div class="info">
+                                <md-icon style="color: green;" md-font-icon="icon-phone">
+                                </md-icon>
+                                {{vm.UserObj.ContactNumber}}
+                                <span
+                                    ng-if="vm.UserObj.ContactNumber2 > 0 && vm.UserObj.ContactNumber != vm.UserObj.ContactNumber2">
+                                    {{vm.UserObj.ContactNumber2 }}
+                                </span>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+                <div class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                            Present Address
+                            <!-- <span ng-if="vm.UserObj.ClientList.length > 0"> ({{vm.UserObj.ClientList.length}})
+                            </span> -->
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">Country</div>
+                            <div class="info">  {{vm.UserObj.presentAddressObj.PresentAddressCountryTitle}} </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">State</div>
+                            <div class="info"> {{vm.UserObj.presentAddressObj.PresentAddressStateTitle  }} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">City </div>
+                            <div class="info">  {{vm.UserObj.presentAddressObj.PresentAddressCityTitle}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Area</div>
+                            <div class="info"> {{vm.UserObj.presentAddressObj.PresentAddressAreaTitle}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Present Street Address </div>
+                            <div class="info">{{vm.UserObj.presentAddressObj.PresentStreetAddress}} </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+                <div class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                            Permanent Address
+                             
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">Country</div>
+                            <div class="info">   {{vm.UserObj.permanentAddressObj.PermanentAddressCountryTitle}}</div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">State</div>
+                            <div class="info">  {{vm.UserObj.permanentAddressObj.PermanentAddressStateTitle}}</div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">City </div>
+                            <div class="info"> {{vm.UserObj.permanentAddressObj.PermanentAddressCityTitle}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Area</div>
+                            <div class="info">  {{vm.UserObj.permanentAddressObj.PermanentAddressAreaTitle}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Present Street Address </div>
+                            <div class="info">{{vm.UserObj.presentAddressObj.PresentStreetAddress}} </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+                <div 
+                ng-repeat="obj_Info in vm.UserObj.Academics__SchoolInfoList"
+                class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                           {{$index + 1}}. School Info
+                            <span ng-if="vm.UserObj.Academics__SchoolInfoList.length > 0">
+                                ({{vm.UserObj.Academics__SchoolInfoList.length}}) </span>
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">School</div>
+                            <div class="info"> 
+                                
+                                {{obj_Info.User_SubCategoryOrganizationName}}
+                                
+                                </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">Degree</div>
+                            <div class="info">   {{obj_Info.User_SubCategoryTitle}}</div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Start Date </div>
+                            <div class="info">  {{obj_Info.StartDate | date}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">End Date</div>
+                            <div class="info">    {{obj_Info.EndDate | date}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Description </div>
+                            <div class="info"> {{obj_Info.User_SubCategoryDescription}}</div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+                <div 
+                ng-repeat="obj_Info in vm.UserObj.Academics__CollegeInfoList"
+                class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                           {{$index + 1}}. College Info
+                            <span ng-if="vm.UserObj.Academics__CollegeInfoList.length > 0">
+                                ({{vm.UserObj.Academics__CollegeInfoList.length}}) </span>
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">College</div>
+                            <div class="info"> 
+                                
+                                {{obj_Info.User_SubCategoryOrganizationName}}
+                                
+                                </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">Degree</div>
+                            <div class="info">   {{obj_Info.User_SubCategoryTitle}}</div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Start Date </div>
+                            <div class="info">  {{obj_Info.StartDate | date}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">End Date</div>
+                            <div class="info">    {{obj_Info.EndDate | date}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Description </div>
+                            <div class="info"> {{obj_Info.User_SubCategoryDescription}}</div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+                <div 
+                ng-repeat="obj_Info in vm.UserObj.Academics__UniversityInfoList"
+                class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                           {{$index + 1}}. University Info
+                            <span ng-if="vm.UserObj.Academics__UniversityInfoList.length > 0">
+                                ({{vm.UserObj.Academics__UniversityInfoList.length}}) </span>
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">University</div>
+                            <div class="info"> 
+                                
+                                {{obj_Info.User_SubCategoryOrganizationName}}
+                                
+                                </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">Degree</div>
+                            <div class="info">   {{obj_Info.User_SubCategoryTitle}}</div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Start Date </div>
+                            <div class="info">  {{obj_Info.StartDate | date}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">End Date</div>
+                            <div class="info">    {{obj_Info.EndDate | date}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Description </div>
+                            <div class="info"> {{obj_Info.User_SubCategoryDescription}}</div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+                <div 
+                ng-repeat="obj_Info in vm.UserObj.JobList"
+                class="profile-box info-box general md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                           {{$index + 1}}. Job Info
+                            <span ng-if="vm.UserObj.JobList.length > 0">
+                                ({{vm.UserObj.JobList.length}}) </span>
+
+                        </div>
+                    </header>
+
+                    <div class="content">
+                        <div class="info-line">
+                            <div class="title">Job</div>
+                            <div class="info"> 
+                                
+                                {{obj_Info.User_SubCategoryOrganizationName}}
+                                
+                                </div>
+                        </div>
+                        <div class="info-line">
+                            <div class="title">Job Title</div>
+                            <div class="info">   {{obj_Info.User_SubCategoryTitle}}</div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">Start Date </div>
+                            <div class="info">  {{obj_Info.StartDate | date}} </div>
+                        </div>
+
+                        <div class="info-line">
+                            <div class="title">End Date</div>
+                            <div class="info">    {{obj_Info.EndDate | date}} </div>
+                        </div>
+
+           
+
+                        <div class="info-line" >
+                            <div class="title">Description </div>
+                            <div class="info"> {{obj_Info.User_SubCategoryDescription}}</div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+
+                <div ng-if="vm.UserObj.SkillList.length > 0" class="profile-box info-box work md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">Work</div>
+                    </header>
+
+                    <div class="content">
+                        <!-- <div class="info-line">
+                            <div class="title">Occupation</div>
+                            <div class="info">{{vm.about.work.occupation}}</div>
+                        </div> -->
+
+                        <div class="info-line">
+                            <div class="title">Skills</div>
+                            <div class="info">
+                                <span ng-repeat="item in vm.UserObj.SkillList">
+                                    {{item.User_SubCategoryTitle}}
+                                    <span ng-if="$index < vm.UserObj.SkillList.length - 1">
+                                        ,
+                                    </span>
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <!-- <div class="info-line">
+                            <div class="title">Jobs</div>
+                            <table class="info jobs">
+                                <tr class="job" ng-repeat="job in vm.about.work.jobs">
+                                    <td class="company">{{job.company}}</td>
+                                    <td class="date">{{job.date}}</td>
+                                </tr>
+                            </table>
+                        </div> -->
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- <div class="about-sidebar" layout="column" flex="100" flex-gt-sm="50" flex-gt-md="35">
+                <div class="profile-box friends md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg" layout="row" layout-align="space-between center">
+                        <div class="title" translate="PROFILE.FRIENDS">Friends</div>
+                        <div class="more secondary-text">
+                            <span translate="PROFILE.SEE">See</span>
+                            <span>454</span>
+                            <span translate="PROFILE.MORE">More</span>
+                        </div>
+                    </header>
+                    <div class="content" layout="row" layout-wrap>
+                        <div class="friend" flex="20" ng-repeat="friend in vm.about.friends">
+                            <img ng-src="{{friend.avatar}}">
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="profile-box groups md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg" layout="row" layout-align="space-between center">
+                        <div class="title" translate="PROFILE.JOINED_GROUPS">Joined Groups</div>
+                        <div class="more secondary-text">
+                            <span translate="PROFILE.SEE">See</span>
+                            <span>6</span>
+                            <span translate="PROFILE.MORE">More</span>
+                        </div>
+                    </header>
+        
+                    <div class="content">
+                        <div class="group" ng-repeat="group in vm.about.groups" layout="row"
+                             layout-align="space-between center">
+                            <div layout="row" layout-align="start center">
+                                <img ng-src="{{group.logo}}" class="logo" alt="{{group.name}}"/>
+        
+                                <div>
+                                    <div class="name">{{group.name}}</div>
+                                    <div class="category">{{group.category}}</div>
+                                    <div class="members">{{group.members}} people</div>
+                                </div>
+                            </div>
+                            <md-button class="md-icon-button" aria-label="more" translate
+                                       translate-attr-aria-label="PROFILE.MORE">
+                                <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                            </md-button>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+        </div>
+
+    </div>
+</form>

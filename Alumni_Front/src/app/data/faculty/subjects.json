@@ -1,0 +1,58 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "english",
+            "label": "English",
+            "color": "#ffc200"
+        },
+        {
+            "id": 2,
+            "name": "maths",
+            "label": "Maths",
+            "color": "#FF9800"
+        },
+        {
+            "id": 3,
+            "name": "physics",
+            "label": "Physics",
+            "color": "#3498DB"
+        },
+        {
+            "id": 4,
+            "name": "chemistry",
+            "label": "Chemistry",
+            "color": "#C40000"
+        },
+        {
+            "id": 5,
+            "name": "science",
+            "label": "Science",
+            "color": "#7b1fa2"
+        },
+        {
+            "id": 6,
+            "name": "biology",
+            "label": "Biology",
+            "color": "#388e3c"
+        },
+        {
+            "id": 7,
+            "name": "history",
+            "label": "History",
+            "color": "#80cbc4"
+        },
+        {
+            "id": 8,
+            "name": "geography",
+            "label": "Geography",
+            "color": "#3f51b5"
+        },
+        {
+            "id": 9,
+            "name": "art",
+            "label": "Art",
+            "color": "#90a4ae"
+        }
+    ]
+}

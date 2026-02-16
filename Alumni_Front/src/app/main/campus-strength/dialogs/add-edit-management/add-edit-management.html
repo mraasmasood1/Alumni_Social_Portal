@@ -1,0 +1,56 @@
+<!-- DIALOG -->
+<md-dialog class="contact-dialog" aria-label="New Task">
+    <form name="contactForm" class="md-inline-form" novalidate>
+        <!-- DIALOG TOOLBAR -->
+        <md-toolbar class="md-accent md-tall" layout="column">
+            <!-- TOOLBAR TOP -->
+            <div class="md-toolbar-tools md-toolbar-tools-top" layout="row" layout-align="space-between center">
+                <span class="title">{{vm.AddOrEditTitle}} {{vm.reqObj.TypeTitle}}</span>
+                <md-button class="md-icon-button" ng-click="vm.closeDialog()" aria-label="Close dialog" translate translate-attr-aria-label="CONTACTS.CLOSE_DIALOG">
+                    <md-icon md-font-icon="icon-close"></md-icon>
+                </md-button>
+            </div>
+            <!-- / TOOLBAR TOP -->
+        
+        </md-toolbar>
+        <!-- / DIALOG TOOLBAR -->
+        <!--Progress Linear-->
+        <md-progress-linear ng-if=Loading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+        <!-- DIALOG CONTENT -->
+        <md-dialog-content ms-scroll>
+            <!-- <header style="height: 41px;background-color:#595959" class="md-accent-bg">
+                <div layout="row" layout-align="center center" style="padding-top:10px" class="title ng-scope">Information</div>
+            </header> -->
+
+            <!-- <md-input-container layout="column" flex="100">
+                <md-icon md-font-icon="icon-image-filter-none" class="name"></md-icon>
+                <label> {{vm.reqObj.Title}} </label>
+                <md-select flex="100" ng-model="vm.reqObj.CategoryTypeId" >
+                    <md-option ng-value="region.RegionID" ng-repeat="region in vm.RegionList">
+                        {{region.RegionTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container> -->
+
+            
+   		     <md-input-container class="md-block">
+                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                <label>Title</label>
+                <input type="text" required name="Title" ng-model="vm.reqObj.Title">
+            </md-input-container>
+
+ 
+        </md-dialog-content>
+        <!-- / DIALOG CONTENT -->
+        <!-- DIALOG ACTIONS -->
+        <md-dialog-actions layout="row" layout-align="space-between center">
+            <div layout="row" layout-align="start center">
+                <md-button type="submit" ng-click="vm.AddEditManagement()" ng-disabled="contactForm.$invalid" class="send-button md-accent md-raised">
+                    {{vm.AddOrEditTitle}}
+                </md-button>
+            </div>
+        </md-dialog-actions>
+        <!-- / DIALOG ACTIONS -->
+    </form>
+</md-dialog>
+<!-- / DIALOG -->

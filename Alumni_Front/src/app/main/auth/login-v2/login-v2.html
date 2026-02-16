@@ -1,0 +1,89 @@
+<div id="login-v2" layout="row" layout-align="start">
+    <div id="login-v2-intro" flex hide show-gt-sm>
+
+
+
+
+
+
+<!-- panga yawar pakistan 23 march-->
+            <!-- <div class="logo md-accent-bg" style="background: url(assets/images/avatars/36.png) no-repeat;background-size: 100% 100%;">
+
+                
+                </div>
+            </div>
+        
+            <div id="login-v2-form-wrapper" class="flex-scrollable md-whiteframe-8dp" ms-scroll>
+                <div id="login-v2-form">
+                    <div class="logo md-accent-bg" hide-gt-sm style="background: url(assets/images/avatars/36.png) no-repeat;background-size: 100% 100%;">
+                        
+                    </div> -->
+
+
+        <div class="logo md-accent-bg">
+            <span>Y.</span>
+        </div>
+    </div>
+
+    <div id="login-v2-form-wrapper" class="flex-scrollable md-whiteframe-8dp" ms-scroll>
+        <div id="login-v2-form">
+            <div class="logo md-accent-bg" hide-gt-sm>
+                <span>K.</span>
+            </div>
+            <div class="title">
+                <span><b>Campus Admin</b></span>
+            </div>
+            <div class="description">Log in to your account</div>
+
+            <form name="loginForm" novalidate>
+                <md-input-container class="md-block" md-no-float>
+                    <input type="email" name="email" ng-model="vm.form.Email" placeholder="Email" ng-pattern="/^.+@.+\..+$/" required>
+                    <div ng-messages="loginForm.email.$error" role="alert" multiple>
+                        <div ng-message="required">
+                            <span>Email field is required</span>
+                        </div>
+                        <div ng-message="pattern">
+                            <span>Email must be a valid e-mail address</span>
+                        </div>
+                    </div>
+                </md-input-container>
+
+                <md-input-container class="md-block" md-no-float>
+                    <input type="{{vm.PasswordType}}" name="password" ng-model="vm.form.Password" placeholder="Password" required>
+                    
+                    <md-icon ng-if="vm.PasswordType=='password'" ng-click="vm.PasswordType='text'" md-font-icon="icon-eye"></md-icon>
+                    <md-icon  ng-if="vm.PasswordType=='text'"  ng-click="vm.PasswordType='password'" md-font-icon="icon-close"></md-icon>
+                 
+                    <div ng-messages="loginForm.password.$error" role="alert">
+                        <div ng-message="required">
+                            <span>Password field is required</span>
+                        </div>
+                    </div>
+                </md-input-container>
+
+                <!-- <div class="remember-forgot-password" layout="row" layout-sm="column" layout-align="space-between center">
+                    <md-checkbox class="remember-me" ng-model="data.cb1" aria-label="Remember Me">
+                        <span>Remember Me</span>
+                    </md-checkbox>
+                    <a ui-sref="app.pages_auth_forgot-password" class="forgot-password md-accent-color">Forgot Password?</a>
+                </div> -->
+
+                <md-button type="submit" class="md-raised md-accent submit-button" aria-label="LOG IN" ng-disabled="loginForm.$invalid || loginForm.$pristine" ng-click="vm.validateLogin()">
+                    LOG IN
+                </md-button>
+
+               
+
+
+                <md-card ng-if="dispError" layout="row" class="pl-5 pt-5 pr-5 card" style=" background-color:#FFDDDE; border-radius:10px;">
+                    <md-icon ng-if="serverIcon " md-font-icon="icon-server-off " class="red-fg "></md-icon>
+                    <md-icon ng-if="connectionIcon" md-font-icon="icon-wifi" class="red-fg "></md-icon>
+                    <md-icon ng-if="credentialsIcon" md-font-icon="icon-lock" class="red-fg "></md-icon>
+                    <p flex="90 " class="md-warn-fg " ng-bind="errorMsg "></p>
+                </md-card>
+
+                <md-progress-linear ng-if=Loading class="md-accent " md-mode="indeterminate "></md-progress-linear>
+            </form>
+        </div>
+    </div>
+</div>

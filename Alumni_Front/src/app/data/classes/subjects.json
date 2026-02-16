@@ -1,0 +1,83 @@
+{
+    "data": [{
+            "id": 1,
+            "SubjectName": "English",
+            "name": "junior",
+            "label": "Junior",
+            "color": "#ffc200",
+            "sections": 3
+        },
+        {
+            "id": 2,
+            "SubjectName": "Maths",
+            "name": "primary",
+            "label": "Primary",
+            "color": "#FF9800",
+            "sections": 3
+        },
+        {
+            "id": 3,
+            "SubjectName": "Physics",
+            "name": "secondary",
+            "label": "Secondary",
+            "color": "#3498DB",
+            "sections": 3
+        },
+        {
+            "id": 4,
+            "SubjectName": "Chemistry",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#C45698",
+            "sections": 3
+        },
+        {
+            "id": 5,
+            "SubjectName": "Science",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#C40000",
+            "sections": 3
+        },
+        {
+            "id": 6,
+            "SubjectName": "Biology",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#365789",
+            "sections": 3
+        },
+        {
+            "id": 7,
+            "SubjectName": "History",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#123654",
+            "sections": 3
+        },
+        {
+            "id": 8,
+            "SubjectName": "Geography",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#FF7896",
+            "sections": 3
+        },
+        {
+            "id": 9,
+            "SubjectName": "Art",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#C47895",
+            "sections": 3
+        },
+        {
+            "id": 10,
+            "SubjectName": "Musical",
+            "name": "highSchool",
+            "label": "High School",
+            "color": "#C36985",
+            "sections": 3
+        }
+    ]
+}

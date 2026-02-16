@@ -1,0 +1,201 @@
+<md-dialog id="notification-detail-dialog" class="event-detail-dialog" aria-label="New Message">
+    <div ng-show="vm.loader">
+        <md-progress-linear class="md-accent" md-mode="query"></md-progress-linear>
+        <center><span style="color:lightgray;font-size:10px;">loading..</span></center>
+    </div>
+
+    <md-dialog-content ms-scroll>
+
+        <div ng-if="vm.notificationDetails != null" class="event-details" layout="column">
+
+            <div style="margin-bottom:12px" class="event-detail-row" layout="row" layout-align="start start">
+                <img class="avatar" ng-src="{{vm.userImageURL + vm.NotificationObj.DisplayPicture}}">
+                <div layout="column" flex>
+                    <span class="h4"><span style="color:#0057a3;font-weight:bold">{{vm.NotificationObj.FirstName}} {{vm.NotificationObj.LastName}} </span> <span style="margin:0px;font-size:13px" class="secondary-text">{{vm.notificationDetails.NotificationStatement}} <md-icon style="font-size:14px;padding-left:10px;margin-bottom:4px;" ng-if="vm.notificationDetails.EventLocation != null" md-font-icon="icon-map-marker" class="red-400-fg"></md-icon><span style="font-size:15px;color:darkgray;font-size:14px">{{vm.notificationDetails.EventLocation}}</span>                    </span>
+                    </span>
+                    <span class="h4">
+                        <p style="margin:0px;font-size:10px" class="secondary-text">{{vm.notificationDetails.AddedDateTime | altDate}}</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom:12px"  class="event-detail-row" layout="row" layout-align="start start">
+                <div layout="column" flex>
+                    <span class="h4" class="secondary-text">{{vm.notificationDetails.Title}}</span>
+                    <span class="h4">
+                            {{vm.notificationDetails.Description }} 
+                    </span>
+                </div>
+            </div>
+            <!-- vm.NotificationObj -->
+            <!-- EventLocation -->
+
+            <div ng-if="vm.notificationDetails.StartTime != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon md-font-icon="icon-clock"></md-icon>
+                <div layout="column" flex>
+                    <span ng-if="vm.notificationDetails.StartTime !== null" class="h4">{{vm.notificationDetails.StartTime | formatTime}} <span ng-if="vm.notificationDetails.EndTime !== null">-</span> {{vm.notificationDetails.EndTime | formatTime}} </span>
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.BigImage != null" class="event-detail-row" layout="row" layout-align="start start">
+                <div layout="column" flex>
+                    <img style="margin: auto; max-width:100%" ng-src="{{vm.campusAdminPostFilesURL + vm.notificationDetails.BigImage}}" />
+                </div>
+            </div>
+
+
+            <div ng-if="vm.notificationDetails.StartDate != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon md-font-icon="icon-calendar-today"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4">
+                         {{vm.notificationDetails.StartDate | date:"EEE, MMM d, y"}} 
+                        <span ng-if="vm.notificationDetails.EndDate">-</span> {{vm.notificationDetails.EndDate | date:"EEE, MMM d, y"}}</span>
+                    <!--<p style="margin:0px;font-size:13px" class="secondary-text">Date</p>-->
+                    </span>
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.Deadline != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon style="color:red" md-font-icon="icon-calendar-today"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4" style="color:red"> {{vm.notificationDetails.Deadline | date:"EEE, MMM d, y"}}</span>
+                    <p style="margin:0px;font-size:13px" ng-if="vm.notificationDetails.NotificationTypeID == 11 || vm.notificationDetails.NotificationTypeID == 14" class="secondary-text">Task Deadline</p>
+                    <p style="margin:0px;font-size:13px" ng-if="vm.notificationDetails.NotificationTypeID == 25 || vm.notificationDetails.NotificationTypeID == 12 || vm.notificationDetails.NotificationTypeID == 13" class="secondary-text">Result Submission Deadline</p>
+                    <p style="margin:0px;font-size:13px" ng-if="vm.notificationDetails.NotificationTypeID == 17 || vm.notificationDetails.NotificationTypeID == 19" class="secondary-text">Assignment Submission Deadline</p>
+
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.TaskCompletedDateTime != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon style="color:green" md-font-icon="icon-calendar-today"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4" style="color:green"> {{vm.notificationDetails.TaskCompletedDateTime | date:"EEE, MMM d, y"}}</span>
+                    <p style="margin:0px;font-size:13px" class="secondary-text">Task Completed</p>
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.TotalMarks != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon md-font-icon="icon-checkbox-marked-outline"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4"> {{vm.notificationDetails.TotalMarks }}</span>
+                    <p style="margin:0px;font-size:13px" class="secondary-text">Total marks</p>
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.MarksObtained != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon style="color:green" md-font-icon="icon-checkbox-marked"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4"> 20 {{vm.notificationDetails.MarksObtained }}</span>
+                    <p class="secondary-text" style="margin:0px">
+
+                        <span ng-if="vm.percent >= 90">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                        </span>
+
+                        <span ng-if="vm.percent < 90 && vm.percent >= 80">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon> 
+                        </span>
+
+                        <span ng-if="vm.percent < 80 && vm.percent >= 70">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon> 
+                        </span>
+
+                        <span ng-if="vm.percent < 70 && vm.percent >= 60">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon> 
+                        </span>
+
+                        <span ng-if="vm.percent < 60 && vm.percent >= 50">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon> 
+                        </span>
+
+                        <span ng-if="vm.percent < 50">
+                                <md-icon style="color:red;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:red;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:red;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:red;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon>
+                                <md-icon style="color:red;margin-right:-6px;font-size:20px" md-font-icon="icon-star-outline"></md-icon> 
+                        </span>
+
+                        <span ng-if="vm.percent == 100">
+                                <md-icon style="color:orange;margin-right:-6px;font-size:23px" md-font-icon="icon-star-circle"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:23px" md-font-icon="icon-star-circle"></md-icon>
+                                <md-icon style="color:orange;margin-right:-6px;font-size:23px" md-font-icon="icon-star-circle"></md-icon>
+                        </span>
+
+
+
+                    </p>
+                </div>
+            </div>
+
+            <div ng-if="vm.notificationDetails.GradesObtained != null" class="event-detail-row" layout="row" layout-align="start start">
+                <md-icon md-font-icon="icon-chart-histogram"></md-icon>
+                <div layout="column" flex>
+                    <span class="h4"> {{vm.notificationDetails.GradesObtained }}</span>
+                    <p style="margin:0px;font-size:13px" class="secondary-text">Grades Obtained</p>
+                </div>
+            </div>
+
+
+            <div class="attachment-list">
+                <div class="attachment" ng-repeat="attachment in  vm.notificationDetails.AttachmentsList" layout="row" layout-align="space-between center">
+
+                    <p ng-repeat="files in post.PostContentList" style="padding:10px;background-color:#f2f5f9;margin-bottom:3px">
+                        {{attachment}}
+                        <a class="md-icon-button" ng-if="vm.NotificationObj.NotificationTypeID == 1" ng-href="{{vm.campusAdminPostFilesURL + attachment}}" download>
+                            <!-- campus admin attachments  -->
+                            <md-icon class="icon-download" style="float:right;font-size:20px;cursor:pointer">
+                            </md-icon>
+                        </a>
+                    </p>
+
+                    <p ng-if="vm.NotificationObj.NotificationTypeID == 16" style="padding:10px;background-color:#f2f5f9;margin-bottom:3px">
+                        {{attachment}}
+                        <a class="md-icon-button" ng-href="{{vm.campusAdminPostFilesURL + attachment}}" download>
+                            <!-- Homework material -->
+                            <md-icon md-font-icon="icon-download" aria-label="delete attachment" class="s16"></md-icon>
+                        </a>
+                    </p>
+
+                    <p ng-if="vm.NotificationObj.NotificationTypeID == 17 || vm.NotificationObj.NotificationTypeID == 19" style="padding:10px;background-color:#f2f5f9;margin-bottom:3px">
+                        {{attachment}}
+                        <a class="md-icon-button" ng-href="{{vm.campusAdminPostFilesURL + attachment}}" download>
+                            <!-- Assignment material -->
+                            <md-icon md-font-icon="icon-download" aria-label="delete attachment" class="s16"></md-icon>
+                        </a>
+                    </p>
+
+                    <p ng-if="vm.NotificationObj.NotificationTypeID == 20 || vm.NotificationObj.NotificationTypeID == 22" style="padding:10px;background-color:#f2f5f9;margin-bottom:3px">
+                        {{attachment}}
+                        <a ng-href="{{vm.campusAdminPostFilesURL + attachment}}" download class="md-icon-button">
+                            <!-- Quiz material -->
+                            <md-icon md-font-icon="icon-download" aria-label="delete attachment" class="s16"></md-icon>
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </md-dialog-content>
+</md-dialog>

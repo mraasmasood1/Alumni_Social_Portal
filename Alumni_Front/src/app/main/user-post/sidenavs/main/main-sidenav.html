@@ -1,0 +1,102 @@
+<!-- SIDENAV HEADER -->
+<div class="header" layout="column" layout-align="space-between">
+    <div style="margin-top: 25px;" class="logo" layout="row" layout-align="start center">
+        <span class="logo-icon">
+            <md-icon md-font-icon="icon-people" class="s24 white-fg"></md-icon>
+        </span>
+        <span class="logo-text white-fg" style="font-size: 15px;margin-left: 15px;"> Students </span>
+    </div>
+</div>
+<!-- / SIDENAV HEADER -->
+
+<!-- SIDENAV CONTENT -->
+<md-content class="content" flex ms-scroll>
+
+    <!-- <div class="add-task-button">
+        <md-button class="md-accent md-raised" ng-click="vm.AddEditPost($event,{},false)" aria-label="ADD Post">
+            ADD Post
+        </md-button>
+    </div> -->
+    <div class="navigation-simple" layout="column">
+        <!-- <md-button class="item" aria-label="All Posts" ng-click="vm.GetUserSubcategories()">
+            <div layout="row" layout-align="start center">
+                <md-icon md-font-icon="icon-view-headline" class="s16"></md-icon>
+                <span class="title"> All Posts</span>
+            </div>
+        </md-button> -->
+
+
+        <md-divider ng-if="vm.IsAdmin == true"></md-divider>
+        <md-input-container>
+            <md-checkbox style="margin-left: 20px;" ng-if="vm.IsAdmin == true" ng-model="vm.SelectAll"
+                ng-change="vm.toggleMultipleSelect(vm.SelectAll)">
+                Select All
+            </md-checkbox>
+        </md-input-container>
+        <md-input-container>
+            <md-radio-group layout="row" ng-model="vm.IsApproved">
+
+                <md-radio-button ng-value="true">Approve </md-radio-button>
+
+                <md-radio-button ng-value="false"> Reject </md-radio-button>
+
+            </md-radio-group>
+        </md-input-container>
+        <md-button ng-disabled="vm.IsApproved == null" class="md-accent md-raised"
+            ng-click="vm.UpdateSubCategoriesForMultipleUsers()" aria-label="Update Post">
+            Update
+        </md-button>
+        <md-divider></md-divider>
+
+       
+
+
+        <!-- <md-input-container>
+            <label>Post Interection</label>
+            <md-select name="PostType" ng-model="vm.PostType">
+                <md-option ng-repeat="PostType in vm.PostTypeList" ng-value="PostType.User_SubCategoryOrganizationName">
+                    {{PostType.User_SubCategoryOrganizationName}}
+                </md-option>
+            </md-select>
+        </md-input-container> -->
+
+
+        <!-- <div layout="column" style="border: 3px solid #d2b356;">
+            
+                <h2 >
+                    Added Date Range
+                </h2>
+           
+
+            <md-datepicker ng-model="vm.AddedStartDate" md-placeholder="Start date">
+            </md-datepicker>
+
+            <md-datepicker class="birthday-input" ng-model="vm.AddedEndDate" md-placeholder="End date">
+            </md-datepicker>
+        </div>
+        <md-divider></md-divider>
+        <div layout="column" style="border: 3px solid #d2b356;">
+            <h2 >
+                Post Date Range
+            </h2>
+      
+            <md-datepicker class="birthday-input" ng-model="vm.PostStartDate" md-placeholder="Start date">
+        </md-datepicker>
+
+
+
+        <md-datepicker class="birthday-input" ng-model="vm.PostEndDate" md-placeholder="End date">
+        </md-datepicker>
+        </div>
+
+
+        <md-button class="md-accent md-raised" ng-click="vm.GetUserSubcategories()"
+         aria-label="Get Post">
+            Get Post
+        </md-button> -->
+
+
+    </div>
+
+</md-content>
+<!-- / SIDENAV CONTENT -->

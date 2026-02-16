@@ -1,0 +1,117 @@
+<!-- DIALOG -->
+<md-dialog class="AddEditUsers-dialog" aria-label="New Task">
+    <form name="UserForm" class="md-inline-form" novalidate>
+        <!-- DIALOG TOOLBAR -->
+        <md-toolbar class="md-accent md-tall" layout="column">
+            <!-- TOOLBAR TOP -->
+            <div  class="md-toolbar-tools md-toolbar-tools-top" layout="row" layout-align="space-between center">
+                <span style="margin-left: 40%;" class="title">{{vm.AddOrEditTitle}} User</span>
+                <md-button class="md-icon-button" ng-click="vm.closeDialog()" aria-label="Close dialog" translate translate-attr-aria-label="CONTACTS.CLOSE_DIALOG">
+                    <md-icon md-font-icon="icon-close"></md-icon>
+                </md-button>
+            </div>
+            <!-- / TOOLBAR TOP -->
+            <!-- TOOLBAR MIDDLE -->
+            <div class="md-toolbar-tools md-toolbar-tools-middle" flex layout="column" layout-align="center center">
+                <div layout="column" layout-align="center center">
+                    <label for="image">
+                            <div ng-if="!vm.isImageSelected" style="cursor:pointer;border:dotted 2px white">
+                                <img style="border:solid 1px dotted"  ng-src="assets/images/avatars/uploadfile.png" class="md-avatar avatar contact-avatar huge" alt="" />    
+                            </div>
+                        <img ng-if="vm.isImageSelected" ng-src="{{vm.User.UserMainImageName}}" class="md-avatar avatar contact-avatar huge" alt="" />    
+                        </label>
+                    <input onchange="angular.element(this).scope().vm.UserDisplayPicture(this)" id="image" style="display:none" type="file" />
+                    <div class="contact-name">
+                        <span style="font-size:16px">{{vm.User.UserName }}  </span>
+                    </div>
+                </div>
+            </div>
+        </md-toolbar>
+        <!-- / DIALOG TOOLBAR -->
+        <!--Progress Linear-->
+        <md-progress-linear ng-if=Loading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+        <!-- DIALOG CONTENT -->
+        <md-dialog-content ms-scroll>
+            <header style="height: 41px;background-color:#595959" class="md-accent-bg">
+                <div layout="row" layout-align="center center" style="padding-top:10px" class="title ng-scope">Personal Information</div>
+            </header>
+            <md-input-container class="md-icon-float md-block">
+                <label>User Name </label>
+                <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                <input  id="UserName" ng-model="vm.User.UserName" type="text" required>
+            </md-input-container>
+
+            <md-input-container layout="column" flex="100">
+                    <md-icon md-font-icon="icon-account" class="name"></md-icon>
+                    <label>User Type</label>
+                    <md-select ng-model="vm.UserTypeObj"
+                    ng-change="vm.UserTypeChanged();" flex="100" name="UserTypeId" required>
+                        <md-option ng-if="UserType.Id != vm.Constant_User_Types.Admin.CategoryTypeId"
+                          ng-repeat="UserType in vm.UserTypeList " ng-value="UserType">
+                            {{UserType.Title}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+
+
+            <md-input-container class="md-icon-float md-block">
+                <label>Email</label>
+                <md-icon md-font-icon="icon-email" class="name"></md-icon>
+                <input ng-model="vm.User.Email" type="text">
+            </md-input-container>
+            <md-input-container class="md-icon-float md-block">
+                <label>Ph No.</label>
+                <md-icon md-font-icon="icon-phone"></md-icon>
+                <input ng-model="vm.User.ContactNumber" type="text">
+            </md-input-container>
+            <!-- <md-datepicker class="birthday-input" ng-model="vm.dateformat" md-placeholder="Birthday">
+            </md-datepicker> -->
+            <md-input-container class="md-block">
+                    <label>Ph No2.</label>
+                <md-icon md-font-icon="icon-phone"></md-icon>
+                <input ng-model="vm.User.ContactNumber2" type="text"  />
+            </md-input-container>
+
+            <div>
+               
+
+        
+                <md-input-container layout="column" flex="100">
+                    <md-icon md-font-icon="icon-home" class="name"></md-icon>
+                    <label>City</label>
+                    <md-select ng-model="vm.CityObj" 
+                        ng-change="vm.CityChanged();" flex="100" name="CityObj" >
+                        <md-option ng-repeat="City in vm.CityList  " ng-value="City">
+                            {{City.Title}}
+                        </md-option>
+                    </md-select>
+                    <md-icon style="cursor: pointer;" ng-click="vm.AddEditManagement($event,{'CategoryTypeId':null, 'ModuleName' : vm.ConstantModules.City},false,'City')" md-font-icon="icon-plus" class="name"></md-icon>
+                </md-input-container>
+                <md-input-container layout="column" flex="100">
+                    <md-icon md-font-icon="icon-home" class="name"></md-icon>
+                    <label>Area</label>
+                    <md-select ng-model="vm.AreaObj" 
+                        ng-change="vm.AreaChanged();" flex="100" name="AreaObj" >
+                        <md-option ng-repeat="Area in vm.AreaList  " ng-value="Area">
+                            {{Area.Title}}
+                        </md-option>
+                    </md-select>
+                    <md-icon style="cursor: pointer;" ng-show="vm.CityObj != null" ng-click="vm.AddEditManagement($event,{'CategoryTypeId' : vm.User.CityId , 'ModuleName' : vm.ConstantModules.Area },false,'Area For ')" md-font-icon="icon-plus" class="name"></md-icon>
+                </md-input-container>
+ 
+             
+            </div>
+        </md-dialog-content>
+        <!-- / DIALOG CONTENT -->
+        <!-- DIALOG ACTIONS -->
+        <md-dialog-actions layout="row" layout-align="space-between center">
+            <div layout="row" layout-align="start center">
+                <md-button type="submit" ng-click="vm.SaveUserImage()" ng-disabled="UserForm.$invalid" class="send-button md-accent md-raised">
+                    {{vm.AddOrEditTitle}}
+                </md-button>
+            </div>
+        </md-dialog-actions>
+        <!-- / DIALOG ACTIONS -->
+    </form>
+</md-dialog>
+<!-- / DIALOG -->

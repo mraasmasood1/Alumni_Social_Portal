@@ -1,0 +1,81 @@
+<div layout="row" layout-align="start center">
+    <div layout="row" layout-align="start center" flex>
+        <md-button id="navigation-toggle" class="md-icon-button" ng-click="vm.toggleSidenav('navigation')" hide-gt-sm aria-label="Toggle navigation" translate translate-attr-aria-label="TOOLBAR.TOGGLE_NAVIGATION">
+            <md-icon md-font-icon="icon-menu" class="icon"></md-icon>
+        </md-button>
+        <!-- <div ng-if="SelectedBatch == null" style="font-size: 11px;color: gray;margin-left: 20px;">No Batch Created Yet</div> -->
+<!--      
+        <md-select ng-if="vm.CurrentUser.DesignationID != vm.Designations.Director" ng-model="vm.batch" placeholder="select batch" class="md-no-underline" style="padding-left: 20px;font-size:13px" ng-if="SelectedBatch != null">
+            <md-option ng-click="vm.setBatchIdInLocalStorage(SelectedBatch.BatchID,$event)" ng-selected="SelectedBatch" ng-value="{{SelectedBatch.BatchID}}">{{SelectedBatch.BatchTitle}}</md-option>
+            <md-option ng-click="vm.setBatchIdInLocalStorage(batch.BatchID,$event)" ng-repeat="batch in batchlst" ng-if="batch.BatchID !==  SelectedBatch.BatchID" ng-value="batch.BatchID">{{batch.BatchTitle}}
+               
+            </md-option>
+        </md-select> -->
+    </div>
+    <div layout="row" layout-align="start center">
+        <md-progress-circular id="toolbar-progress" ng-disabled="!$root.loadingProgress" class="md-accent" md-diameter="32">
+        </md-progress-circular>
+        <md-menu-bar id="user-menu">
+            <md-menu md-position-mode="left bottom">
+                <md-button class="user-button" ng-click="$mdOpenMenu()" aria-label="User settings" translate translate-attr-aria-label="TOOLBAR.USER_SETTINGS">
+                    <div layout="row" layout-align="space-between center">
+                        <!-- <div class="avatar-wrapper">
+                            
+                            <img md-menu-align-target class="avatar" ng-if="vm.AdminPic == null" src="assets/images/avatars/profile.jpg">
+                            <img md-menu-align-target class="avatar" ng-if="vm.AdminPic != null" ng-src="{{vm.AdminPic}}">
+                            <md-icon md-font-icon ng-class="vm.userStatus.icon" ng-style="{'color': vm.userStatus.color }" class="icon status s16">
+                            </md-icon>
+                        </div> -->
+                        <div class="avatar-wrapper">
+                            
+                            <img md-menu-align-target class="avatar" ng-if="vm.CurrentUser.UserImageName == null" src="assets/images/avatars/profile.jpg">
+                            <!-- panga yawar pakistan 23 march-->
+                            <img md-menu-align-target class="avatar" ng-if="vm.CurrentUser.UserImageName != null" ng-src="{{vm.UserPic}}">
+                            <!-- <img md-menu-align-target class="avatar" ng-if="vm.AdminPic != null" src="assets/images/avatars/44.jpg"> -->
+                            <md-icon md-font-icon ng-class="vm.userStatus.icon" ng-style="{'color': vm.userStatus.color }" class="icon status s16">
+                            </md-icon>
+                        </div>
+                        <!-- <span class="username" hide show-gt-sm>{{vm.CampusAdminFirstName}} {{vm.CampusAdminLastName }} </span> -->
+                        <span class="username" hide show-gt-sm> {{vm.CurrentUser.FirstName}} </span>
+                        <md-icon md-font-icon="icon-chevron-down" class="icon s16" hide-xs></md-icon>
+                    </div>
+                </md-button>
+                <md-menu-content width="3">
+                    <!-- <md-menu-item class="md-indent">
+                        <md-icon md-font-icon="icon-account" class="icon"></md-icon>
+                        <md-button ng-click="vm.viewprofile()">My Profile</md-button>
+                    </md-menu-item> -->
+                    <!-- yawar toolbar setting sub menu submenu -->
+                    <!-- <md-menu-item class="md-indent" ui-sref="app.settings">
+                        <md-icon md-font-icon="icon-cog" class="icon"></md-icon>
+                        <md-button>Settings</md-button>
+                    </md-menu-item> -->
+
+                    <!-- <md-menu-item class="md-indent" ui-sref="app.instituteInfo_state">
+                        <md-icon md-font-icon="icon-city" class="icon"></md-icon>
+                        <md-button>Institute Info</md-button>
+                    </md-menu-item>
+
+                    <md-menu-divider></md-menu-divider> -->
+                    <md-menu-item class="md-indent">
+                        <md-icon md-font-icon="icon-logout" class="icon"></md-icon>
+                        <md-button ng-click="logout()">Logout</md-button>
+                    </md-menu-item>
+                    <md-menu-item class="md-indent">
+                        <md-icon md-font-icon="icon-lock" class="icon"></md-icon>
+                        <md-button ng-click="vm.changePassword()">Change Password</md-button>
+                    </md-menu-item>
+                </md-menu-content>
+            </md-menu>
+        </md-menu-bar>
+
+        <div class="toolbar-separator"></div>
+
+
+        <div class="toolbar-separator"></div>
+        <!-- yawar toolbar menu -->
+        <!-- <md-button id="quick-panel-toggle" class="md-icon-button" ng-click="vm.toggleSidenav('quick-panel')" aria-label="Toggle quick panel" translate translate-attr-aria-label="TOOLBAR.TOGGLE_QUICK_PANEL">
+            <md-icon md-font-icon="icon-format-list-bulleted" class="icon"></md-icon>
+        </md-button> -->
+    </div>
+</div>

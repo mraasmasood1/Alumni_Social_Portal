@@ -1,0 +1,2017 @@
+{
+    "projects": [
+        {
+            "name": "T H E M E L O C K . C O M"
+        },
+        {
+            "name": "T H E M E L O C K . C O M"
+        },
+        {
+            "name": "Creapond"
+        },
+        {
+            "name": "Withinpixels"
+        }
+    ],
+    "widget1": {
+        "ranges": {
+            "DY": "Yesterday",
+            "DT": "Today"
+        },
+        "currentRange": "DT",
+        "data": {
+            "label": "Teachers Present",
+            "count": {
+                "DY": 21,
+                "DT": 25
+            },
+            "extra": {
+                "label": "Total",
+                "count": {
+                    "DY": 26,
+                    "DT": 26
+                }
+            }
+        },
+        "detail": "You can show some detailed information about this widget in here."
+    },
+    "widget2": {
+        "ranges": {
+            "DY": "Yesterday",
+            "DT": "Today"
+        },
+        "currentRange": "DT",
+        "data": {
+            "label": "Students Present",
+            "count": {
+                "DY": 498,
+                "DT": 490
+            },
+            "extra": {
+                "label": "Total",
+                "count": {
+                    "DY": 500,
+                    "DT": 500
+                }
+            }
+        },
+        "detail": "You can show some detailed information about this widget in here."
+    },
+    "widget3": {
+        "title": "Lectures",
+        "data": {
+            "label": "Completed",
+            "count": 24,
+            "extra": {
+                "label": "Total",
+                "count": 80
+            }
+        },
+        "detail": "You can show some detailed information about this widget in here."
+    },
+    "widget4": {
+        "title": "Audience",
+        "table": {
+            "columns": [
+                {
+                    "title": "Audience"
+                },
+                {
+                    "title": "Most Visited Page"
+                },
+                {
+                    "title": "Avg. Visit Duration"
+                }
+            ]
+        },
+        "tabs": [
+            {
+                "label": "90 days",
+                "groups": [
+                    {
+                        "title": "Gender",
+                        "data": [
+                            {
+                                "title": "Female",
+                                "value": 45,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Male",
+                                "value": 41,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Not Specified",
+                                "value": 12,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Income",
+                        "data": [
+                            {
+                                "title": "< $20k",
+                                "value": 9,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "$20k - $50k",
+                                "value": 39,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "> $50",
+                                "value": 52,
+                                "progressColor": "md-accent"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Age",
+                        "data": [
+                            {
+                                "title": "25 - 34",
+                                "value": 27,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "35 - 54",
+                                "value": 32,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "55+",
+                                "value": 41,
+                                "progressColor": "md-warn"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Education",
+                        "data": [
+                            {
+                                "title": "No College",
+                                "value": 27,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "College",
+                                "value": 56,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Advanced",
+                                "value": 17,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "label": "60 days",
+                "groups": [
+                    {
+                        "title": "Gender",
+                        "data": [
+                            {
+                                "title": "Female",
+                                "value": 40,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Male",
+                                "value": 50,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Not Specified",
+                                "value": 10,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Income",
+                        "data": [
+                            {
+                                "title": "< $20k",
+                                "value": 8,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "$20k - $50k",
+                                "value": 35,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "> $50",
+                                "value": 57,
+                                "progressColor": "md-accent"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Age",
+                        "data": [
+                            {
+                                "title": "25 - 34",
+                                "value": 24,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "35 - 54",
+                                "value": 26,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "55+",
+                                "value": 50,
+                                "progressColor": "md-warn"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Education",
+                        "data": [
+                            {
+                                "title": "No College",
+                                "value": 21,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "College",
+                                "value": 57,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Advanced",
+                                "value": 22,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "label": "30 days",
+                "groups": [
+                    {
+                        "title": "Gender",
+                        "data": [
+                            {
+                                "title": "Female",
+                                "value": 41,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Male",
+                                "value": 43,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Not Specified",
+                                "value": 16,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Income",
+                        "data": [
+                            {
+                                "title": "< $20k",
+                                "value": 9,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "$20k - $50k",
+                                "value": 43,
+                                "progressColor": "md-accent"
+                            },
+                            {
+                                "title": "> $50",
+                                "value": 48,
+                                "progressColor": "md-accent"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Age",
+                        "data": [
+                            {
+                                "title": "25 - 34",
+                                "value": 32,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "35 - 54",
+                                "value": 25,
+                                "progressColor": "md-warn"
+                            },
+                            {
+                                "title": "55+",
+                                "value": 43,
+                                "progressColor": "md-warn"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Education",
+                        "data": [
+                            {
+                                "title": "No College",
+                                "value": 30,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "College",
+                                "value": 50,
+                                "progressColor": "md-primary"
+                            },
+                            {
+                                "title": "Advanced",
+                                "value": 20,
+                                "progressColor": "md-primary"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "widget5": {
+        "title": "Weekly Overview",
+        "ranges": {
+            "TW": "This Week",
+            "LW": "Last Week",
+            "2W": "2 Weeks Ago"
+        },
+        "mainChart": [
+            {
+                "key": "Achieved",
+                "values": {
+                    "2W": [
+                        {
+                            "x": "Mon",
+                            "y": 80
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 98
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 99
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 100
+                        }
+                    ],
+                    "LW": [
+                        {
+                            "x": "Mon",
+                            "y": 91
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 88
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 96
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 100
+                        }
+                    ],
+                    "TW": [
+                        {
+                            "x": "Mon",
+                            "y": 92
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 96
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 94
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 82
+                        }
+                    ]
+                }
+            },
+            {
+                "key": "Assigned",
+                "values": {
+                    "2W": [
+                        {
+                            "x": "Mon",
+                            "y": 100
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 100
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 100
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 100
+                        }
+                    ],
+                    "LW": [
+                        {
+                            "x": "Mon",
+                            "y": 100
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 100
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 100
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 100
+                        }
+                    ],
+                    "TW": [
+                        {
+                            "x": "Mon",
+                            "y": 100
+                        },
+                        {
+                            "x": "Tue",
+                            "y": 100
+                        },
+                        {
+                            "x": "Wed",
+                            "y": 100
+                        },
+                        {
+                            "x": "Thu",
+                            "y": 100
+                        },
+                        {
+                            "x": "Fri",
+                            "y": 100
+                        }
+                    ]
+                }
+            }
+        ],
+        "supporting": {
+            "lectures": {
+                "label": "LECTURES HELD",
+                "count": {
+                    "2W": 80,
+                    "LW": 78,
+                    "TW": 74
+                },
+                "chart": {
+                    "key": "lectures",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 8
+                            },
+                            {
+                                "x": 1,
+                                "y": 10
+                            },
+                            {
+                                "x": 2,
+                                "y": 10
+                            },
+                            {
+                                "x": 3,
+                                "y": 7
+                            },
+                            {
+                                "x": 4,
+                                "y": 9
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 10
+                            },
+                            {
+                                "x": 1,
+                                "y": 9
+                            },
+                            {
+                                "x": 2,
+                                "y": 10
+                            },
+                            {
+                                "x": 3,
+                                "y": 10
+                            },
+                            {
+                                "x": 4,
+                                "y": 6
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 10
+                            },
+                            {
+                                "x": 2,
+                                "y": 8
+                            },
+                            {
+                                "x": 3,
+                                "y": 10
+                            },
+                            {
+                                "x": 4,
+                                "y": 10
+                            }
+                        ]
+                    }
+                }
+            },
+            "studentAttendance": {
+                "label": "STUDENTS ATTENDANCE",
+                "count": {
+                    "2W": 499,
+                    "LW": 482,
+                    "TW": 487
+                },
+                "chart": {
+                    "key": "attendance",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 3
+                            },
+                            {
+                                "x": 1,
+                                "y": 2
+                            },
+                            {
+                                "x": 2,
+                                "y": 1
+                            },
+                            {
+                                "x": 3,
+                                "y": 4
+                            },
+                            {
+                                "x": 4,
+                                "y": 8
+                            },
+                            {
+                                "x": 5,
+                                "y": 8
+                            },
+                            {
+                                "x": 6,
+                                "y": 4
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 7
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 2,
+                                "y": 7
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ]
+                    }
+                }
+            },
+            "testsTaken": {
+                "label": "TESTS TAKEN",
+                "count": {
+                    "2W": 11,
+                    "LW": 18,
+                    "TW": 6
+                },
+                "chart": {
+                    "key": "tests",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 2,
+                                "y": 7
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 7
+                            },
+                            {
+                                "x": 2,
+                                "y": 8
+                            },
+                            {
+                                "x": 3,
+                                "y": 8
+                            },
+                            {
+                                "x": 4,
+                                "y": 6
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 1
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 3
+                            },
+                            {
+                                "x": 1,
+                                "y": 2
+                            },
+                            {
+                                "x": 2,
+                                "y": 1
+                            },
+                            {
+                                "x": 3,
+                                "y": 4
+                            },
+                            {
+                                "x": 4,
+                                "y": 8
+                            },
+                            {
+                                "x": 5,
+                                "y": 8
+                            },
+                            {
+                                "x": 6,
+                                "y": 4
+                            }
+                        ]
+                    }
+                }
+            },
+            "assignmentsGiven": {
+                "label": "ASSIGNMENTS GIVEN",
+                "count": {
+                    "2W": 6,
+                    "LW": 3,
+                    "TW": 4
+                },
+                "chart": {
+                    "key": "assignments",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 7
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 6
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 3
+                            },
+                            {
+                                "x": 6,
+                                "y": 2
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 2,
+                                "y": 7
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 7
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ]
+                    }
+                }
+            },
+            "classPerformance": {
+                "label": "CLASS PERFORMANCE",
+                "count": {
+                    "2W": "92%",
+                    "LW": "79%",
+                    "TW": "84%"
+                },
+                "chart": {
+                    "key": "performance",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 7
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 7
+                            },
+                            {
+                                "x": 2,
+                                "y": 8
+                            },
+                            {
+                                "x": 3,
+                                "y": 8
+                            },
+                            {
+                                "x": 4,
+                                "y": 6
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 1
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 3
+                            },
+                            {
+                                "x": 2,
+                                "y": 7
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ]
+                    }
+                }
+            },
+            "teacherPerformance": {
+                "label": "TEACHERS PERFORMANCE",
+                "count": {
+                    "2W": "94%",
+                    "LW": "87%",
+                    "TW": "83%"
+                },
+                "chart": {
+                    "key": "performance",
+                    "values": {
+                        "2W": [
+                            {
+                                "x": 0,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 7
+                            },
+                            {
+                                "x": 2,
+                                "y": 8
+                            },
+                            {
+                                "x": 3,
+                                "y": 8
+                            },
+                            {
+                                "x": 4,
+                                "y": 6
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 1
+                            }
+                        ],
+                        "LW": [
+                            {
+                                "x": 0,
+                                "y": 6
+                            },
+                            {
+                                "x": 1,
+                                "y": 5
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 5
+                            },
+                            {
+                                "x": 4,
+                                "y": 7
+                            },
+                            {
+                                "x": 5,
+                                "y": 4
+                            },
+                            {
+                                "x": 6,
+                                "y": 7
+                            }
+                        ],
+                        "TW": [
+                            {
+                                "x": 0,
+                                "y": 5
+                            },
+                            {
+                                "x": 1,
+                                "y": 7
+                            },
+                            {
+                                "x": 2,
+                                "y": 4
+                            },
+                            {
+                                "x": 3,
+                                "y": 6
+                            },
+                            {
+                                "x": 4,
+                                "y": 5
+                            },
+                            {
+                                "x": 5,
+                                "y": 3
+                            },
+                            {
+                                "x": 6,
+                                "y": 2
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "widget6": {
+        "title": "Financial summary",
+        "ranges": {
+            "All": {
+                "Name": "All",
+                "Number": null
+            },
+            "M1": {
+                "Name": "Janaury",
+                "Number": 1
+            },
+            "M2": {
+                "Name": "February",
+                "Number": 2
+            },
+            "M3": {
+                "Name": "March",
+                "Number": 3
+            },
+            "M4": {
+                "Name": "April",
+                "Number": 4
+            },
+            "M5": {
+                "Name": "May",
+                "Number": 5
+            },
+            "M6": {
+                "Name": "June",
+                "Number": 6
+            },
+            "M7": {
+                "Name": "July",
+                "Number": 7
+            },
+            "M8": {
+                "Name": "August",
+                "Number": 8
+            },
+            "M9": {
+                "Name": "September",
+                "Number": 9
+            },
+            "M10": {
+                "Name": "October",
+                "Number": 10
+            },
+            "M11": {
+                "Name": "November",
+                "Number": 11
+            },
+            "M12": {
+                "Name": "December",
+                "Number": 12
+            }
+        },
+        "mainChart": [
+            {
+                "label": "Paid",
+                "color":"yellow",
+                "values": {
+                    "M1": "",
+                    "M2": "",
+                    "M3": "",
+                    "M4": "",
+                    "M5": "",
+                    "M6": "",
+                    "M7": "",
+                    "M8": "",
+                    "M9": "",
+                    "M10": "",
+                    "M11": "",
+                    "M12": ""
+                }
+            },
+            {
+                "label": "Un Paid",
+                "color":"red",
+                "values": {
+                    "M1": "",
+                    "M2": "",
+                    "M3": "",
+                    "M4": "",
+                    "M5": "",
+                    "M6": "",
+                    "M7": "",
+                    "M8": "",
+                    "M9": "",
+                    "M10": "",
+                    "M11": "",
+                    "M12": ""
+                }
+            }
+        ],
+        "footerLeft": {
+            "title": "Tasks Added",
+            "count": {
+                "2W": 487,
+                "LW": 526,
+                "TW": 594
+            }
+        },
+        "footerRight": {
+            "title": "Tasks Completed",
+            "count": {
+                "2W": 193,
+                "LW": 260,
+                "TW": 287
+            }
+        }
+    },
+    "widget7": {
+        "title": "Schedule",
+        "ranges": {
+            "T": "Today",
+            "TM": "Tomorrow"
+        },
+        "schedule": {
+            "T": [
+                {
+                    "title": "Teacher's Meeting",
+                    "time": "10:00 AM",
+                    "location": "Room 1B"
+                },
+                {
+                    "title": "Lesson Planning",
+                    "time": "11:00 AM"
+                },
+                {
+                    "title": "Date Sheet Planning",
+                    "time": "12:15 PM"
+                }
+            ],
+            "TM": [
+                {
+                    "title": "Senior Staff Meeting",
+                    "time": "09:00 AM"
+                },
+                {
+                    "title": "Parent Teacher Meeting",
+                    "time": "11:00 AM"
+                },
+                {
+                    "title": "Student Workshop",
+                    "time": "12:10 PM"
+                },
+                {
+                    "title": "Teacher and Admin Meeting",
+                    "time": "3:00 PM"
+                }
+            ]
+        }
+    },
+    "widget8": {
+        "title": "Expense Distribution",
+        "mainChart": [
+            {
+                "label": "Utilities",
+                "value": 12
+            },
+            {
+                "label": "Publications",
+                "value": 17
+            },
+            {
+                "label": "Salaries",
+                "value": 28
+            },
+            {
+                "label": "Equipment",
+                "value": 25
+            },
+            {
+                "label": "Extras",
+                "value": 15
+            }
+        ]
+    },
+    "widget9": {
+        "title": "Summary",
+        "ranges": {
+            "TW": "This Month",
+            "LW": "Last Month",
+            "2W": "2 Months Ago"
+        },
+        "weeklySpent": {
+            "title": "SPENT",
+            "count": {
+                "2W": "720",
+                "LW": "420",
+                "TW": "815"
+            },
+            "chart": {
+                "label": "spent",
+                "values": {
+                    "2W": [
+                        {
+                            "x": 0,
+                            "y": 6
+                        },
+                        {
+                            "x": 1,
+                            "y": 1
+                        },
+                        {
+                            "x": 2,
+                            "y": 3
+                        },
+                        {
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "x": 6,
+                            "y": 2
+                        }
+                    ],
+                    "LW": [
+                        {
+                            "x": 0,
+                            "y": 4
+                        },
+                        {
+                            "x": 1,
+                            "y": 6
+                        },
+                        {
+                            "x": 2,
+                            "y": 2
+                        },
+                        {
+                            "x": 3,
+                            "y": 2
+                        },
+                        {
+                            "x": 4,
+                            "y": 1
+                        },
+                        {
+                            "x": 5,
+                            "y": 3
+                        },
+                        {
+                            "x": 6,
+                            "y": 4
+                        }
+                    ],
+                    "TW": [
+                        {
+                            "x": 0,
+                            "y": 2
+                        },
+                        {
+                            "x": 1,
+                            "y": 6
+                        },
+                        {
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "x": 5,
+                            "y": 3
+                        },
+                        {
+                            "x": 6,
+                            "y": 6
+                        }
+                    ]
+                }
+            }
+        },
+        "totalSpent": {
+            "title": "INCOME",
+            "count": {
+                "2W": "5,025.85",
+                "LW": "5,720.18",
+                "TW": "6,250.12"
+            },
+            "chart": {
+                "label": "income",
+                "values": {
+                    "2W": [
+                        {
+                            "x": 0,
+                            "y": 3
+                        },
+                        {
+                            "x": 1,
+                            "y": 2
+                        },
+                        {
+                            "x": 2,
+                            "y": 2
+                        },
+                        {
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "x": 4,
+                            "y": 7
+                        },
+                        {
+                            "x": 5,
+                            "y": 7
+                        },
+                        {
+                            "x": 6,
+                            "y": 4
+                        }
+                    ],
+                    "LW": [
+                        {
+                            "x": 0,
+                            "y": 5
+                        },
+                        {
+                            "x": 1,
+                            "y": 7
+                        },
+                        {
+                            "x": 2,
+                            "y": 8
+                        },
+                        {
+                            "x": 3,
+                            "y": 8
+                        },
+                        {
+                            "x": 4,
+                            "y": 6
+                        },
+                        {
+                            "x": 5,
+                            "y": 4
+                        },
+                        {
+                            "x": 6,
+                            "y": 1
+                        }
+                    ],
+                    "TW": [
+                        {
+                            "x": 0,
+                            "y": 6
+                        },
+                        {
+                            "x": 1,
+                            "y": 3
+                        },
+                        {
+                            "x": 2,
+                            "y": 7
+                        },
+                        {
+                            "x": 3,
+                            "y": 5
+                        },
+                        {
+                            "x": 4,
+                            "y": 5
+                        },
+                        {
+                            "x": 5,
+                            "y": 4
+                        },
+                        {
+                            "x": 6,
+                            "y": 7
+                        }
+                    ]
+                }
+            }
+        },
+        "remaining": {
+            "title": "REMAINING",
+            "count": {
+                "2W": "4,305.86",
+                "LW": "5,300.18",
+                "TW": "5,435.12"
+            },
+            "chart": {
+                "label": "Remaining",
+                "values": {
+                    "2W": [
+                        {
+                            "x": 0,
+                            "y": 1
+                        },
+                        {
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "x": 2,
+                            "y": 5
+                        },
+                        {
+                            "x": 3,
+                            "y": 7
+                        },
+                        {
+                            "x": 4,
+                            "y": 8
+                        },
+                        {
+                            "x": 5,
+                            "y": 2
+                        },
+                        {
+                            "x": 6,
+                            "y": 4
+                        }
+                    ],
+                    "LW": [
+                        {
+                            "x": 0,
+                            "y": 3
+                        },
+                        {
+                            "x": 1,
+                            "y": 2
+                        },
+                        {
+                            "x": 2,
+                            "y": 1
+                        },
+                        {
+                            "x": 3,
+                            "y": 4
+                        },
+                        {
+                            "x": 4,
+                            "y": 8
+                        },
+                        {
+                            "x": 5,
+                            "y": 8
+                        },
+                        {
+                            "x": 6,
+                            "y": 4
+                        }
+                    ],
+                    "TW": [
+                        {
+                            "x": 0,
+                            "y": 2
+                        },
+                        {
+                            "x": 1,
+                            "y": 4
+                        },
+                        {
+                            "x": 2,
+                            "y": 8
+                        },
+                        {
+                            "x": 3,
+                            "y": 6
+                        },
+                        {
+                            "x": 4,
+                            "y": 2
+                        },
+                        {
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "x": 6,
+                            "y": 1
+                        }
+                    ]
+                }
+            }
+        },
+        "totalRemaining": {
+            "title": "TOTAL BUDGET",
+            "count": "124.000,00"
+        },
+        "totalBudget": {
+            "title": "TOTAL BUDGET",
+            "count": "124.000,00"
+        }
+    },
+    "widget10": {
+        "title": "Expense Details",
+        "table": {
+            "columns": [
+                {
+                    "title": "Budget Type"
+                },
+                {
+                    "title": "Total Budget"
+                },
+                {
+                    "title": "Spent"
+                },
+                {
+                    "title": "Spent (%)"
+                },
+                {
+                    "title": "Remaining"
+                },
+                {
+                    "title": "Remaining (%)"
+                }
+            ],
+            "rows": [
+                [
+                    {
+                        "value": "Utilities",
+                        "classes": "text-boxed m-0 deep-orange-bg white-fg",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£100.00",
+                        "classes": "text-bold",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£97.08",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%97.08",
+                        "classes": "red-fg",
+                        "icon": "icon icon-trending-up s14 red-fg"
+                    },
+                    {
+                        "value": "£2.92",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%2.92",
+                        "classes": "",
+                        "icon": ""
+                    }
+                ],
+                [
+                    {
+                        "value": "Publications",
+                        "classes": "text-boxed m-0 purple-bg white-fg",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£150.00",
+                        "classes": "text-bold",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£138.55",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%92.36",
+                        "classes": "red-fg",
+                        "icon": "icon icon-trending-up s14 red-fg"
+                    },
+                    {
+                        "value": "£11.45",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%7.64",
+                        "classes": "",
+                        "icon": ""
+                    }
+                ],
+                [
+                    {
+                        "value": "Salaries",
+                        "classes": "text-boxed m-0 light-blue-bg white-fg",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£250.00",
+                        "classes": "text-bold",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£250.00",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%100.00",
+                        "classes": "red-fg",
+                        "icon": "icon icon-trending-down s14 red-fg"
+                    },
+                    {
+                        "value": "£0.00",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%0.00",
+                        "classes": "",
+                        "icon": ""
+                    }
+                ],
+                [
+                    {
+                        "value": "Equipment",
+                        "classes": "text-boxed m-0 pink-bg white-fg",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£250.00",
+                        "classes": "text-bold",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£211.09",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%84.76",
+                        "classes": "orange-fg",
+                        "icon": "icon icon-trending-down s14 orange-fg"
+                    },
+                    {
+                        "value": "£40.91",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%15.34",
+                        "classes": "",
+                        "icon": ""
+                    }
+                ],
+                [
+                    {
+                        "value": "Extras",
+                        "classes": "text-boxed m-0 amber-bg white-fg",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£250.00",
+                        "classes": "text-bold",
+                        "icon": ""
+                    },
+                    {
+                        "value": "£122.25",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%48.90",
+                        "classes": "green-fg",
+                        "icon": "icon icon-trending-up s14 green-fg"
+                    },
+                    {
+                        "value": "£127.75",
+                        "classes": "",
+                        "icon": ""
+                    },
+                    {
+                        "value": "%51.10",
+                        "classes": "",
+                        "icon": ""
+                    }
+                ]
+            ]
+        }
+    },
+    "widget11": {
+        "title": "Team Members",
+        "table": {
+            "columns": [
+                {
+                    "title": ""
+                },
+                {
+                    "title": "Name"
+                },
+                {
+                    "title": "Position"
+                },
+                {
+                    "title": "Office"
+                },
+                {
+                    "title": "E-Mail"
+                },
+                {
+                    "title": "Phone"
+                }
+            ],
+            "rows": [
+                [
+                    "james.jpg",
+                    "Jack Gilbert",
+                    "Design Manager",
+                    "Johor Bahru",
+                    "jgilbert48@mail.com",
+                    "+16 298 032 7774"
+                ],
+                [
+                    "katherine.jpg",
+                    "Kathy Anderson",
+                    "Recruiting Manager",
+                    "Solţānābād",
+                    "kanderson49@mail.com.br",
+                    "+23 572 311 1136"
+                ],
+                [
+                    "andrew.jpg",
+                    "Mark Turner",
+                    "Recruiting Manager",
+                    "Neftegorsk",
+                    "mturner4a@mail.com",
+                    "+01 139 803 9263"
+                ],
+                [
+                    "jane.jpg",
+                    "Kathryn Martinez",
+                    "Director of Sales",
+                    "Palekastro",
+                    "kmartinez4b@mail.com",
+                    "+25 467 022 5393"
+                ],
+                [
+                    "alice.jpg",
+                    "Annie Gonzales",
+                    "Actuary",
+                    "Candon",
+                    "agonzales4c@mail.edu",
+                    "+99 891 619 7138"
+                ],
+                [
+                    "vincent.jpg",
+                    "Howard King",
+                    "Human Resources",
+                    "Bergen op Zoom",
+                    "hking4d@mail.gov",
+                    "+46 984 348 1409"
+                ],
+                [
+                    "joyce.jpg",
+                    "Elizabeth Dixon",
+                    "Electrical Engineer",
+                    "Písečná",
+                    "edixon4e@mail.gov",
+                    "+33 332 067 9063"
+                ],
+                [
+                    "danielle.jpg",
+                    "Dorothy Morris",
+                    "Office Assistant",
+                    "Magsaysay",
+                    "dmorris4f@mail.com",
+                    "+05 490 958 6120"
+                ],
+                [
+                    "carl.jpg",
+                    "Mark Gonzales",
+                    "Quality Control",
+                    "Matsue-shi",
+                    "mgonzales4g@mail.com",
+                    "+03 168 394 9935"
+                ],
+                [
+                    "profile.jpg",
+                    "Catherine Rogers",
+                    "Programmer Analyst",
+                    "Kangar",
+                    "crogers4h@mail.com",
+                    "+86 235 407 5373"
+                ],
+                [
+                    "garry.jpg",
+                    "Ruth Grant",
+                    "Community Outreach",
+                    "Beaune",
+                    "rgrant4i@mail.pl",
+                    "+36 288 083 8460"
+                ],
+                [
+                    "james.jpg",
+                    "Phyllis Gutierrez",
+                    "Administrative Assistant",
+                    "Shlissel’burg",
+                    "pgutierrez4j@mail.net",
+                    "+52 749 861 9304"
+                ],
+                [
+                    "alice.jpg",
+                    "Lillian Morris",
+                    "Media Planner",
+                    "Berlin",
+                    "lmorris4k@mail.de",
+                    "+59 695 110 3856"
+                ],
+                [
+                    "vincent.jpg",
+                    "Jeremy Anderson",
+                    "Systems Engineer",
+                    "Lũng Hồ",
+                    "janderson4l@mail.uk",
+                    "+40 384 115 1448"
+                ],
+                [
+                    "carl.jpg",
+                    "Arthur Lawrence",
+                    "Nurse Practicioner",
+                    "Sarkanjut",
+                    "alawrence4m@mail.com",
+                    "+36 631 599 7867"
+                ],
+                [
+                    "andrew.jpg",
+                    "David Simmons",
+                    "Social Worker",
+                    "Ushumun",
+                    "dsimmons4n@mail.com",
+                    "+01 189 681 4417"
+                ],
+                [
+                    "danielle.jpg",
+                    "Daniel Johnston",
+                    "Help Desk",
+                    "São Carlos",
+                    "djohnston4o@mail.gov",
+                    "+60 028 943 7919"
+                ],
+                [
+                    "joyce.jpg",
+                    "Ann King",
+                    "Internal Auditor",
+                    "Liren",
+                    "aking4p@mail.com",
+                    "+91 103 932 6545"
+                ],
+                [
+                    "james.jpg",
+                    "Phillip Franklin",
+                    "VP Accounting",
+                    "Soba",
+                    "pfranklin4q@mail.com",
+                    "+25 820 986 7626"
+                ],
+                [
+                    "garry.jpg",
+                    "Gary Gonzalez",
+                    "Speech Pathologist",
+                    "Gangkou",
+                    "ggonzalez4r@mail.cc",
+                    "+10 862 046 7916"
+                ]
+            ]
+        }
+    },
+    "weatherWidget": {
+        "locations": {
+            "NewYork": {
+                "name": "New York",
+                "icon": "icon-weather-pouring",
+                "temp": {
+                    "C": "22",
+                    "F": "72"
+                },
+                "windSpeed": {
+                    "KMH": 12,
+                    "MPH": 7.5
+                },
+                "windDirection": "NW",
+                "rainProbability": "98%",
+                "next3Days": [
+                    {
+                        "name": "Sunday",
+                        "icon": "icon-weather-pouring",
+                        "temp": {
+                            "C": "21",
+                            "F": "70"
+                        }
+                    },
+                    {
+                        "name": "Sunday",
+                        "icon": "icon-weather-pouring",
+                        "temp": {
+                            "C": "19",
+                            "F": "66"
+                        }
+                    },
+                    {
+                        "name": "Tuesday",
+                        "icon": "icon-weather-partlycloudy",
+                        "temp": {
+                            "C": "24",
+                            "F": "75"
+                        }
+                    }
+                ]
+            }
+        },
+        "currentLocation": "NewYork",
+        "tempUnit": "C",
+        "speedUnit": "KMH"
+    }
+}

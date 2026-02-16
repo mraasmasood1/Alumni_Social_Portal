@@ -1,0 +1,88 @@
+<!-- <div id="user-post" class="page-layout carded left-sidenav" layout="row"> -->
+<div id="user-post" class="page-layout simple tabbed">
+    <!-- LEFT SIDENAV -->
+    <!-- <md-sidenav ng-if="vm.IsAdmin == true" class="sidenav" md-is-locked-open="$mdMedia('gt-md')"
+  md-component-id="main-sidenav" ng-include="'app/main/user-post/sidenavs/main/main-sidenav.html'" ms-scroll
+  ms-sidenav-helper>
+</md-sidenav> -->
+    <!-- / LEFT SIDENAV -->
+
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="column" layout-align="center center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="column" layout-align="center center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+            <span ng-if="vm.SelectedUserFromDiffState == null">
+                <img ng-if="vm.currentLoggedInUser.UserImageName != null" class="profile-image avatar huge" ng-src="{{vm.UserImagesPath+vm.currentLoggedInUser.UserImageName}}">
+                <img ng-if="vm.currentLoggedInUser.UserImageName == null" class="profile-image avatar huge" ng-src="assets/images/avatars/default_user.png">
+                </span>
+            <span ng-if="vm.SelectedUserFromDiffState != null">
+                <img ng-if="vm.SelectedUserFromDiffState.UserImageName != null" class="profile-image avatar huge" ng-src="{{vm.UserImagesPath+vm.SelectedUserFromDiffState.UserImageName}}">
+                <img ng-if="vm.SelectedUserFromDiffState.UserImageName == null" class="profile-image avatar huge" ng-src="assets/images/avatars/default_user.png">
+                </span>
+          
+           
+
+            <div ng-if="vm.SelectedUserFromDiffState == null" class="name">{{vm.currentLoggedInUser.FirstName}} {{vm.currentLoggedInUser.LastName}} </div>
+            <div ng-if="vm.SelectedUserFromDiffState != null" class="name">{{vm.SelectedUserFromDiffState.FirstName}} {{vm.SelectedUserFromDiffState.LastName}} </div>
+            
+        </div>
+
+        <div class="actions" layout="row" layout-align="end center">
+            <!-- <md-button class="md-raised md-accent" aria-label="Profile" ng-click="vm.GoToUserDetail( Post , $index)"
+                style="cursor: pointer;">
+                Profile
+            </md-button> -->
+            <md-button
+                ng-if="vm.SelectedUserFromDiffState == null ||  vm.SelectedUserFromDiffState.UserID == vm.currentLoggedInUser.UserID"
+                class="md-accent md-raised" ng-click="vm.AddEditPost($event,{},false)" aria-label="ADD Post">
+                ADD Post
+            </md-button>
+            <!-- <md-button class="md-raised md-primary" translate="PROFILE.SEND_MESSAGE"
+                translate-attr-aria-label="PROFILE.SEND_MESSAGE">Send Message
+            </md-button> -->
+        </div>
+
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content" flex>
+
+        <md-tabs md-dynamic-height>
+            <md-tab>
+                <md-tab-label>
+                    <span>Timeline</span>
+                </md-tab-label>
+                <md-tab-body>
+                    <md-content class="timeline-tab" ng-include="'app/main/user-post/timeline/timeline.html'">
+                    </md-content>
+                </md-tab-body>
+            </md-tab>
+            <!-- <md-tab>
+                <md-tab-label>
+                    <span translate="PROFILE.ABOUT">About</span>
+                </md-tab-label>
+                <md-tab-body>
+                    <md-content class="about-tab"
+                                ng-include="'app/main/pages/profile/tabs/about/about.html'">
+                    </md-content>
+                </md-tab-body>
+            </md-tab>
+            <md-tab>
+                <md-tab-label>
+                    <span translate="PROFILE.PHOTOS_VIDEOS">Photos & Videos</span>
+                </md-tab-label>
+                <md-tab-body>
+                    <md-content class="photos-videos-tab"
+                                ng-include="'app/main/pages/profile/tabs/photos-videos/photos-videos.html'">
+                    </md-content>
+                </md-tab-body>
+            </md-tab> -->
+        </md-tabs>
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>

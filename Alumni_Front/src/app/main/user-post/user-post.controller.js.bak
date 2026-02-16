@@ -1,0 +1,473 @@
+
+
+(function () {
+    'use strict';
+
+    angular
+        .module('app.UserPost')
+        .controller('UserPostController', UserPostController);
+
+    /** @ngInject */
+    function UserPostController($document, Dialog, $rootScope, $mdDialog, $state, $stateParams, Constants, HTTP, api) {
+
+        $rootScope.Uservalidation();
+        var vm = this;
+
+        vm.AddEditPost = AddEditPost;
+
+
+
+        Init();
+
+        //===================  INIT  ===================//
+        function Init() {
+            vm.SelectedUserFromDiffState = angular.copy($stateParams.SelectedReqObj);
+            console.log("vm.SelectedUserFromDiffState From user detail",vm.SelectedUserFromDiffState);
+            vm.currentLoggedInUser = Constants.getObjByKey('USER_INFO');
+            vm.Constants_Types = Constants.Constants_Types();
+            vm.Modules = Constants.Modules();
+            vm.GetPostloader = false;
+            vm.IsLoadMoreAvailble = true;
+            vm.SelectedUser = null;
+            vm.UserQuery = null;
+            // vm.SelectedApprovalSubCategoryID = null;
+            vm.SelectedApprovalSubCategoryID = vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID;
+            vm.SelectedPostType = {};
+
+            vm.currentApiPage = 0;
+            vm.apiPageSize = 100;
+            vm.PostList = [];
+
+
+            vm.UserImagesPath = api.UserImagesPath;
+
+
+
+            vm.GetPostsloader = false;
+            vm.SubmitBtnClickedOnce = false;
+
+            vm.IsAdmin = vm.currentLoggedInUser.UserTypeID == vm.Constants_Types.UserType__Admin.SubCategoryID;
+            vm.SelectedReq = ($stateParams.SelectedReqObj != null ? angular.copy($stateParams.SelectedReqObj) : {});
+
+            // get post types
+            GetSubCategoryConstants(vm.Constants_Types.Post__Job_Vacancy.CategoryID)
+            // get Approval types
+            GetSubCategoryConstants(vm.Constants_Types.AdminApprovalStatus__Approved.CategoryID)
+            // get posts
+            GetUserSubcategories(null)
+
+        }
+
+        vm.toggleMultipleSelect = toggleMultipleSelect;
+        function toggleMultipleSelect(IsSelectAll) {
+            vm.ManuuallySelectedStudentCount = 0;
+            $.each(vm.PostList, function (i) {
+                if (vm.PostList[i].AdminApprovalStatusID == vm.Constants_Types.AdminApprovalStatus__Pending.SubCategoryID) {
+                    vm.PostList[i].IsSelected = IsSelectAll;
+                }
+
+            });
+        }
+
+
+        vm.PostSelected = PostSelected;
+        function PostSelected(isSingle, IsSelected) {
+            vm.ManuuallySelectedStudentCount += (IsSelected == false ? 1 : -1);
+        }
+
+
+        vm.GoToUserDetail = GoToUserDetail;
+        function GoToUserDetail(commentuser, index) {
+            if(commentuser.UserTypeID != vm.Constants_Types.UserType__Admin.SubCategoryID){
+                var SelectedUser = {};
+                SelectedUser.UserID = (commentuser.InteractingUserID == null ? commentuser.UserID : commentuser.InteractingUserID);
+                // Constants.setObjByKey("SelectedReqObj" , SelectedUser);
+                // $state.go('app.UserDetail');
+                $state.go('app.UserDetail', { SelectedReqObj: SelectedUser });
+            }
+      
+        }
+
+
+        vm.GetUserSubcategories = GetUserSubcategories;
+        function GetUserSubcategories(pgNr) {
+
+            if (pgNr == null) {
+                vm.currentApiPage = 1;
+                vm.PostList = [];
+            } else {
+                vm.currentApiPage = vm.currentApiPage + 1;
+            }
+
+            vm.GetPostloader = true;
+            vm.SubmitBtnClickedOnce = true;
+
+
+            vm.BaseURL = api.GetUserSubcategories;
+            var reqObj = {};
+
+            var userid = null;
+
+            // if(vm.SelectedUserFromDiffState != null && vm.SelectedUserFromDiffState.UserID == vm.currentLoggedInUser.UserID){
+            if(vm.SelectedUserFromDiffState != null){
+                userid = vm.SelectedUserFromDiffState.UserID;
+            }
+
+            reqObj.CategoryID = vm.Constants_Types.Post__Job_Vacancy.CategoryID;
+            reqObj.SubCategoryID = vm.SelectedPostType.SubCategoryID;
+            reqObj.AdminApprovalStatusID =  vm.SelectedApprovalSubCategoryID;
+            // reqObj.AdminApprovalStatusID = (vm.IsAdmin == true ? vm.SelectedApprovalSubCategoryID : vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID);
+            reqObj.UserID = userid;
+            // reqObj.UserID = (vm.SelectedUserFromDiffState.UserID == vm.currentLoggedInUser.UserID ? vm.SelectedUserFromDiffState.UserID : null );
+            reqObj.Status = true;
+            reqObj.Pagenumber = vm.currentApiPage;
+            reqObj.Pagesize = vm.apiPageSize;
+            reqObj.SearchQuery = vm.search;
+
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                vm.GetPostloader = false;
+                if (response.data != null && response.data.length < vm.apiPageSize) {
+                    vm.IsLoadMoreAvailble = false;
+
+                    for (var i = 0; i < response.data.length; i++) {
+                        response.data[i].StartDate = (response.data[i].StartDate == null ? null : new Date(response.data[i].StartDate));
+                        response.data[i].EndDate = (response.data[i].EndDate == null ? null : new Date(response.data[i].EndDate));
+                        response.data[i].CommentList = [];
+                        response.data[i].LikeCount = 0;
+                        response.data[i].DisLikeCount = 0;
+                        response.data[i].LoggedInUserLikeDisLikeInterectionObj = null;
+                        response.data[i].InterestedCount = 0;
+                        response.data[i].NotInterestedCount = 0;
+                        response.data[i].LoggedInUserInterestedNotInterestedInterectionObj = null;
+                        response.data[i].LoggedInUserIsLiked = false;
+                        response.data[i].LoggedInUserIsDisLiked = false;
+                        response.data[i].LoggedInUserIsInterested = false;
+                        response.data[i].LoggedInUserIsNotInterested = false;
+                        for (var j = 0; j < response.data[i].postInteractionsList.length; j++) {
+
+
+                            if (response.data[i].postInteractionsList[j].InteractionTypeID == vm.Constants_Types.Post_Interaction__Liked.SubCategoryID) {
+                                response.data[i].LikeCount++;
+                                if (response.data[i].postInteractionsList[j].InteractingUserID == vm.currentLoggedInUser.UserID) {
+                                    response.data[i].LoggedInUserLikeDisLikeInterectionObj = response.data[i].postInteractionsList[j];
+                                    response.data[i].LoggedInUserIsLiked = true;
+                                }
+                            }
+                            else if (response.data[i].postInteractionsList[j].InteractionTypeID == vm.Constants_Types.Post_Interaction__Disliked.SubCategoryID) {
+                                response.data[i].DisLikeCount++;
+                                if (response.data[i].postInteractionsList[j].InteractingUserID == vm.currentLoggedInUser.UserID) {
+                                    response.data[i].LoggedInUserLikeDisLikeInterectionObj = response.data[i].postInteractionsList[j];
+                                    response.data[i].LoggedInUserIsDisLiked = true;
+                                }
+                            }
+
+                            if (response.data[i].postInteractionsList[j].InteractionTypeID == vm.Constants_Types.Post_Interaction__Interested.SubCategoryID) {
+                                response.data[i].InterestedCount++;
+                                if (response.data[i].postInteractionsList[j].InteractingUserID == vm.currentLoggedInUser.UserID) {
+                                    response.data[i].LoggedInUserInterestedNotInterestedInterectionObj = response.data[i].postInteractionsList[j];
+                                    response.data[i].LoggedInUserIsInterested = true;
+                                }
+                            }
+                            else if (response.data[i].postInteractionsList[j].InteractionTypeID == vm.Constants_Types.Post_Interaction__Not_Interested.SubCategoryID) {
+                                response.data[i].NotInterestedCount++;
+                                if (response.data[i].postInteractionsList[j].InteractingUserID == vm.currentLoggedInUser.UserID) {
+                                    response.data[i].LoggedInUserInterestedNotInterestedInterectionObj = response.data[i].postInteractionsList[j];
+                                    response.data[i].LoggedInUserIsNotInterested = true;
+                                }
+                            }
+
+                            if (response.data[i].postInteractionsList[j].InteractionTypeID == vm.Constants_Types.Post_Interaction__Comment.SubCategoryID) {
+                                response.data[i].CommentList.push(response.data[i].postInteractionsList[j]);
+                            }
+                            // okokok
+
+                        }
+
+
+                    }
+                    vm.PostList = response.data;
+
+                    console.log("vm.PostList", vm.PostList);
+                }
+
+            });
+        }
+
+
+
+
+
+
+        vm.GetSubCategoryConstants = GetSubCategoryConstants;
+        function GetSubCategoryConstants(CategoryID) {
+            vm.BaseURL = api.GetSubCategoryConstants;
+            var reqObj = {};
+            reqObj.categoryID = CategoryID;
+            reqObj.Status = true;
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null) {
+                    if (vm.Constants_Types.Post__Job_Vacancy.CategoryID == CategoryID) {
+                        vm.PostTypeList = response.data;
+                        vm.PostTypeList.unshift({
+                            'SubCategoryID': null,
+                            'SubCategoryTitle': 'All'
+                        });
+                        vm.SelectedPostType = vm.PostTypeList[0];
+
+                        console.log("vm.PostTypeList", vm.PostTypeList);
+                    }
+                    else if (vm.Constants_Types.AdminApprovalStatus__Approved.CategoryID == CategoryID) {
+                        vm.ApprovalStatusList = response.data;
+                        vm.ApprovalStatusList.unshift({
+                            'SubCategoryID': null,
+                            'SubCategoryTitle': 'All'
+                        });
+                        console.log("vm.ApprovalStatusList", vm.ApprovalStatusList);
+                    }
+
+                }
+
+            });
+        }
+
+
+        vm.EditOrDeleteComment = EditOrDeleteComment;
+        function EditOrDeleteComment(comment , Status,Post,SelectedIndex){
+            vm.BaseURL = api.AddEditPostInteraction;
+            var reqObj = {};
+            reqObj.PostInteractionID = comment.PostInteractionID;
+            if(Status == true){
+                reqObj.Comments = comment.Comments;
+            }
+            reqObj.InteractionStatus = Status;
+            reqObj.InteractingUserID = vm.currentLoggedInUser.UserID;
+
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null) {
+                    comment.EditComment = false;
+                   if(Status == false){
+                   
+                    Post.CommentList.splice(SelectedIndex, 1);
+                   }
+
+                }else{
+                    Dialog.ok("Something went Wrong");
+                }
+
+            });
+
+        }
+
+        vm.AddEditPostInteraction = AddEditPostInteraction;
+        function AddEditPostInteraction(Post, PostInteractionType) {
+            vm.BaseURL = api.AddEditPostInteraction;
+            var reqObj = {};
+            var PostInteractionid = null;
+            var InteractionStatus = true;
+
+            if (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Liked.SubCategoryID) {
+                if (Post.LoggedInUserIsLiked == true) {
+                    InteractionStatus = false;
+                }
+                if (Post.LoggedInUserLikeDisLikeInterectionObj != null) {
+                    PostInteractionid = Post.LoggedInUserLikeDisLikeInterectionObj.PostInteractionID;
+                }
+            }
+            else if (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Disliked.SubCategoryID) {
+                if (Post.LoggedInUserIsDisLiked == true) {
+                    InteractionStatus = false;
+                }
+                if (Post.LoggedInUserLikeDisLikeInterectionObj != null) {
+                    PostInteractionid = Post.LoggedInUserLikeDisLikeInterectionObj.PostInteractionID;
+                }
+            }
+            else if (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Interested.SubCategoryID) {
+                if (Post.LoggedInUserIsInterested == true) {
+                    InteractionStatus = false;
+                }
+                if (Post.LoggedInUserInterestedNotInterestedInterectionObj != null) {
+                    PostInteractionid = Post.LoggedInUserInterestedNotInterestedInterectionObj.PostInteractionID;
+                }
+            }
+            else if (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Not_Interested.SubCategoryID) {
+                if (Post.LoggedInUserIsNotInterested == true) {
+                    InteractionStatus = false;
+                }
+                if (Post.LoggedInUserInterestedNotInterestedInterectionObj != null) {
+                    PostInteractionid = Post.LoggedInUserInterestedNotInterestedInterectionObj.PostInteractionID;
+                }
+            }
+
+            // if (Post.LoggedInUserLikeDisLikeInterectionObj != null
+            //     && (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Liked.SubCategoryID ||
+            //         PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Disliked.SubCategoryID)) {
+            //     PostInteractionid = Post.LoggedInUserLikeDisLikeInterectionObj.PostInteractionID;
+
+            // }
+
+            // if (Post.LoggedInUserInterestedNotInterestedInterectionObj != null
+            //     && (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Interested.SubCategoryID ||
+            //         PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Not_Interested.SubCategoryID)) {
+            //     PostInteractionid = Post.LoggedInUserInterestedNotInterestedInterectionObj.PostInteractionID;
+            // }
+
+            if (PostInteractionType.SubCategoryID == vm.Constants_Types.Post_Interaction__Comment.SubCategoryID) {
+                reqObj.Comments = Post.Comments;
+                // InteractionTypeid = PostInteractionType.SubCategoryID;
+            }
+
+            reqObj.PostInteractionID = PostInteractionid;
+            reqObj.User_SubCategoryID = Post.User_SubCategoryID;
+            reqObj.InteractionStatus = InteractionStatus;
+            reqObj.InteractionTypeID = PostInteractionType.SubCategoryID;
+            reqObj.InteractingUserID = vm.currentLoggedInUser.UserID;
+
+            console.log("reqObj", reqObj);
+            HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                if (response.data != null) {
+                    if (reqObj.InteractionTypeID == vm.Constants_Types.Post_Interaction__Liked.SubCategoryID) {
+                        if (response.data.InteractionStatus == false) {
+                            Post.LikeCount--;
+                            Post.LoggedInUserIsLiked = false;
+                            Post.LoggedInUserLikeDisLikeInterectionObj = {};
+                        } else {
+                            Post.LikeCount++;
+                            Post.LoggedInUserLikeDisLikeInterectionObj = response.data;
+                            Post.LoggedInUserIsLiked = true;
+
+                            if (Post.LoggedInUserIsDisLiked == true) {
+                                Post.DisLikeCount--;
+                                Post.LoggedInUserIsDisLiked = false;
+                            }
+                        }
+
+
+                    }
+                    else if (reqObj.InteractionTypeID == vm.Constants_Types.Post_Interaction__Disliked.SubCategoryID) {
+                        if (response.data.InteractionStatus == false) {
+                            Post.DisLikeCount--;
+                            Post.LoggedInUserIsDisLiked = false;
+                            Post.LoggedInUserLikeDisLikeInterectionObj = {};
+                        } else {
+                            Post.DisLikeCount++;
+                            Post.LoggedInUserLikeDisLikeInterectionObj = response.data;
+                            Post.LoggedInUserIsDisLiked = true;
+                            if (Post.LoggedInUserIsLiked == true) {
+                                Post.LikeCount--;
+                                Post.LoggedInUserIsLiked = false;
+                            }
+                        }
+
+
+
+                    }
+
+                    if (reqObj.InteractionTypeID == vm.Constants_Types.Post_Interaction__Interested.SubCategoryID) {
+                        if (response.data.InteractionStatus == false) {
+                            Post.InterestedCount--;
+                            Post.LoggedInUserIsInterested = false;
+                            Post.LoggedInUserInterestedNotInterestedInterectionObj = {};
+                        } else {
+                            Post.InterestedCount++;
+                            Post.LoggedInUserInterestedNotInterestedInterectionObj = response.data;
+                            Post.LoggedInUserIsInterested = true;
+
+                            if (Post.LoggedInUserIsNotInterested == true) {
+                                Post.NotInterestedCount--;
+                                Post.LoggedInUserIsNotInterested = false;
+                            }
+                        }
+
+                    }
+                    else if (reqObj.InteractionTypeID == vm.Constants_Types.Post_Interaction__Not_Interested.SubCategoryID) {
+                        if (response.data.InteractionStatus == false) {
+                            Post.NotInterestedCount--;
+                            Post.LoggedInUserIsNotInterested = false;
+                            Post.LoggedInUserInterestedNotInterestedInterectionObj = {};
+                        } else {
+                            Post.NotInterestedCount++;
+                            Post.LoggedInUserInterestedNotInterestedInterectionObj = response.data;
+                            Post.LoggedInUserIsNotInterested = true;
+
+                            if (Post.LoggedInUserIsInterested == true) {
+                                Post.InterestedCount--;
+                                Post.LoggedInUserIsInterested = false;
+                            }
+                        }
+
+                    }
+
+                    if (reqObj.InteractionTypeID == vm.Constants_Types.Post_Interaction__Comment.SubCategoryID) {
+                        Post.CommentList.unshift(response.data);
+                        Post.Comments = null;
+                    }
+                    // Dialog.ok(response.data);
+                }
+
+            });
+        }
+
+
+
+        vm.UpdateSubCategoriesForMultipleUsers = UpdateSubCategoriesForMultipleUsers;
+        function UpdateSubCategoriesForMultipleUsers() {
+            vm.BaseURL = api.UpdateSubCategoriesForMultipleUsers;
+            var reqObj = {};
+            reqObj.User_SubCategoryIDList = [];
+            reqObj.AdminApprovalStatusID = (vm.IsApproved == true ? vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID : vm.Constants_Types.AdminApprovalStatus__Rejected.SubCategoryID);
+            reqObj.AdminApprovalStatusTitle = (vm.IsApproved == true ? vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryTitle : vm.Constants_Types.AdminApprovalStatus__Rejected.SubCategoryTitle);
+            reqObj.User_SubCategoryUpdatedBy = vm.currentLoggedInUser.UserID;
+            if (vm.IsApproved != null) {
+                for (var i = 0; i < vm.PostList.length; i++) {
+                    if (vm.PostList[i].IsSelected == true) {
+                        reqObj.User_SubCategoryIDList.push(vm.PostList[i].User_SubCategoryID);
+                    }
+                }
+            }
+            console.log("reqObj", reqObj);
+            if (reqObj.User_SubCategoryIDList.length > 0) {
+                HTTP.post(vm.BaseURL, reqObj, function (status, response) {
+                    if (response.data != null) {
+                        Dialog.ok(response.data);
+                        $state.reload();
+                    }
+
+                });
+            }
+            else {
+                Dialog.ok("Please Select atleast one post");
+            }
+
+        }
+
+
+        vm.AddEditPost = AddEditPost;
+        function AddEditPost(event, SelectedPostObj, IsEditMode) {
+            SelectedPostObj.IsEditMode = IsEditMode;
+            $mdDialog.show({
+                controller: 'AddEditPostController',
+                controllerAs: 'vm',
+                templateUrl: 'app/main/user-post/dialogs/add-edit-post/add-edit-post.html',
+                parent: angular.element($document.body),
+                targetEvent: event,
+                fullscreen: true,
+                clickOutsideToClose: false,
+                multiple: true,
+
+                locals: {
+                    SelectedPost: SelectedPostObj
+                }
+
+                // }).then(function (employObj) {
+                //     if (employObj.IsEditMode == false) {
+                //         vm.EventUsersList.push(employObj);
+                //     }
+            });
+
+        }
+
+
+
+
+    }
+})();

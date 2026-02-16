@@ -1,0 +1,49 @@
+<div id="user-detail" class="page-layout simple fullwidth" layout="column">
+
+
+    <md-progress-linear ng-if=vm.GetUserDetailLoading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+
+    <md-tabs md-selected="vm.selectedNavItem" md-dynamic-height layout-fill>
+        <!-- <md-tab  ui-sref-opts="{reload: false}" label="Profile" ng-click="vm.setDefaultState()"> -->
+        <md-tab  label="Profile" ng-click="vm.setDefaultState()">
+
+            <!-- <md-tab-label>
+                <span>Profile</span>
+            </md-tab-label> -->
+            <md-tab-body>
+
+                <div ng-if="vm.IsEditAble == true"
+                    ng-include="'app/main/user-detail/htmlTemplates/edit-user-detail.html'"></div>
+
+                <div ng-if="vm.IsEditAble != true"
+                    ng-include="'app/main/user-detail/htmlTemplates/view-user-detail.html'"></div>
+
+                    
+                <!-- <md-content class="timeline-tab md-tab-with-padding"
+                    ng-include="'app/main/admission/package-info/htmlTemplates/Tabs/StudentPackageDetail/student-package-detail.html'">
+                </md-content> -->
+            </md-tab-body>
+
+        </md-tab>
+
+        <!-- <md-tab ng-if="vm.IsAdmin != true" ui-sref="app.UserDetail.UserPost({'SelectedReqObj' :vm.UserObj })"> -->
+      
+
+
+        <!-- <md-tab  ui-sref-opts="{reload: false}" class="y_custom_tab" label="{{vm.UserObj.FullName}} Posts" ui-sref="app.UserDetail.UserPost({'SelectedReqObj' :vm.UserObj })"> -->
+        <md-tab  class="y_custom_tab" label="{{vm.UserObj.FullName}} Posts" ui-sref="app.UserDetail.UserPost({'SelectedReqObj' :vm.UserObj })">
+            <!-- <md-tab-label>
+                <span> {{vm.UserObj.FullName}} Posts</span>
+            </md-tab-label> -->
+            <md-tab-body>
+                <md-content class="md-tab-without-padding" ui-view="content@app.UserPost@app">
+                </md-content>
+            </md-tab-body>
+        </md-tab>
+
+    </md-tabs>
+
+
+
+
+</div>

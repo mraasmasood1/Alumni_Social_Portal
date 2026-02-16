@@ -1,0 +1,83 @@
+<div class="template-10 p-16" ng-style="{'background-color' : card.BgColor}" >
+    
+        <div class="pb-16" layout="row" layout-align="space-between center">
+            <div class="info">
+                <div  class="title secondary-text" ng-if="card.StartDate">
+                    {{card.StartDate | date}} - {{card.EndDate | date}}
+                </div>
+    
+                <div class="subtitle h2" ng-if="card.EventName">
+                    {{card.EventName}} ( {{card.BillNumber}} )
+    
+                </div>
+            </div>
+    
+            <div class="media ml-16">
+                <!-- <img class="image" ng-src="{{card.media.image.src}}" alt="{{card.media.image.alt}}"
+                     ng-show="card.media.image"> -->
+                <md-menu style="position: absolute;right: 0px;">
+                    <md-button class="md-icon-button">
+                        <md-icon md-font-icon="icon-dots-vertical" ng-click="$mdMenu.open($event)">
+                        </md-icon>
+                    </md-button>
+                    <md-menu-content width="2">
+    
+                        <md-menu-item>
+                            <md-button ng-click="vm.addEditEvent( card ,$index,true) ">
+                                Edit
+                            </md-button>
+                        </md-menu-item>
+                        <md-menu-item>
+                            <md-button ng-click="vm.GetEventDetailsByEventIDorBillNumber( card , $index)">
+                                <!--<md-icon md-font-icon="icon-pencil " class="s18 md-accent "></md-icon>-->
+                                Detail
+                            </md-button>
+                        </md-menu-item>
+                        <md-menu-item>
+                            <md-button ng-click="vm.DeleteEvent( card , $index)">
+                                <!--<md-icon md-font-icon="icon-pencil " class="s18 md-accent "></md-icon>-->
+                                Delete
+                            </md-button>
+                        </md-menu-item>
+    
+                    </md-menu-content>
+                </md-menu>
+            </div>
+        </div>
+    
+        <div class="text">
+            <div layout="row" layout-gt-xs="row" flex>
+                <div flex="50" flex-gt-xs="50">
+                  <span class="yawar_heading"> <b> Total: </b> </span> {{card.TotalInstallmentAmount | number : 0}}
+                </div>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b> Paid: </b> </span> {{card.PaidInstallmentAmount | number : 0}}
+                </div>
+            </div>
+            <div layout="row" layout-gt-xs="row" flex>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>  Total: </b> </span> {{card.TotalInstallmentAmount | number : 0}}
+                </div>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>   Paid: </b> </span> {{card.PaidInstallmentAmount | number : 0}}
+                </div>
+            </div>
+            <div layout="row" layout-gt-xs="row" flex>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>     Event Days: </b> </span> {{card.EventDaysCount | number : 0}}
+                </div>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>    Services: </b> </span> {{card.EventServiceCount | number : 0}}
+                </div>
+            </div>
+            <div layout="row" layout-gt-xs="row" flex>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>    Refferances: </b> </span> {{card.RefferanceCount | number : 0}}
+                </div>
+                <div flex="50" flex-gt-xs="50">
+                        <span class="yawar_heading"> <b>     Attender Employees: </b> </span> {{card.AttenderEmployCount | number : 0}}
+                </div>
+            </div>
+     
+        </div>
+    </div>

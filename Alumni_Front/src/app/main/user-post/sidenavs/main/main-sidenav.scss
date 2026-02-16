@@ -1,0 +1,95 @@
+#user-post {
+
+    .detail-header {
+        /* height: 15px; */
+        // width: 25%;
+        margin: 20px 0;
+        border: 3px solid #d2b356;
+        text-align: center;
+        // background: #6055b9;
+        font: bold 15px Helvetica, Sans-Serif;
+        text-decoration: uppercase;
+        // letter-spacing: 2px;
+        padding: 8px 0px;
+      }
+    
+      .y_custom_line{
+        border: 3px solid #d2b356;
+        padding: 0px;
+      }
+       
+    
+      .custom-section{
+        border: 3px solid #d2b356;
+        // margin-left: 15px;
+        // padding: 20px;
+        // margin-top: 20px;
+      }
+    
+      // color: #32c5d2!important;
+    
+      .custom-heading h2:after {
+        background: #d2b356;
+        content: "";
+        display: block;
+        // width: 25%;
+        height: 5px;
+        // margin-top: 30px;
+        margin: 5px auto 25px auto;
+      }
+      .custom-title{
+        font-family: 'Open Sans', sans-serif, Arial, Helvetica;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111;
+      }
+    
+    // Sidenav
+    .sidenav {
+        .header {
+            .logo {
+                .logo-icon {
+                    margin: 0 16px 0 0;
+                }
+                .logo-text {
+                    font-size: 24px;
+                }
+            }
+            .project-selection {
+                margin: 0;
+            }
+        }
+        .content {
+            padding: 24px 0;
+            .add-task-button {
+                padding: 0 32px 24px 32px;
+                .md-button {
+                    width: 100%;
+                    margin: 0;
+                }
+            }
+        }
+        &.md-locked-open {
+            .header {
+                color: #FFFFFF;
+                .logo {
+                    padding-top: 27px;
+                    .logo-icon {
+                        md-icon {
+                            color: #FFFFFF;
+                        }
+                    }
+                }
+            }
+        }
+        &:not(.md-locked-open) {
+            .header {
+                height: 150px;
+                min-height: 150px;
+                max-height: 150px;
+                padding-top: 24px;
+                background-color: rgba(52, 137, 188, 0.48);
+            }
+        }
+    }
+}

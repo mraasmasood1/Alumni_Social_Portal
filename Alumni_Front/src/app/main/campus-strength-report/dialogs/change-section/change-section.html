@@ -1,0 +1,64 @@
+<!-- DIALOG -->
+<md-dialog class="classStudent-dialog" aria-label="New Task" style="width:33%">
+    <form name="contactForm" class="md-inline-form" novalidate>
+        <!-- DIALOG TOOLBAR -->
+
+
+        <div class="md-toolbar-tools md-toolbar-tools-middle " flex layout="column " layout-align="center center ">
+            <div layout="column " layout-align="center center ">
+                <div class="contact-name ">Change Section </div>
+            </div>
+        </div>
+        <md-progress-linear ng-if="Loading" class="md-accent " md-mode="indeterminate"></md-progress-linear>
+
+        <!-- / DIALOG TOOLBAR -->
+        <!-- DIALOG CONTENT -->
+        <!-- <h2 style="text-align: center;background-color: #8deeee;font-style: italic;color: black;border-radius: 46px;width: 90%;margin: 0 auto;padding: 15px;">
+            Student can be shifted to another section only if they belong to same Campus and same Batch and same Part
+            </h2> -->
+        <md-dialog-content class="padding-5" ms-scroll>
+
+            <md-input-container style="margin-top:18px" class="md-block">
+                <label>Select Batch</label>
+                <md-select ng-model="vm.batch" placeholder="Select batch" ng-change="vm.batchChange()" required>
+                    <md-option ng-repeat="batch in vm.BatchList" ng-value="batch.BatchID">{{batch.BatchTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="margin-top:18px" class="md-block">
+                <label>Select Class</label>
+                <md-select ng-model="vm.ClassID" ng-change="vm.classSelected()" placeholder="Select Class" required>
+                    <md-option ng-repeat="Class in vm.classesList" ng-value="Class.ClassID">{{Class.ClassTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="margin-top:18px" class="md-block">
+                <label>Select Section</label>
+                <md-select ng-model="vm.editStudentBatchSection.NewBatchSectionID" placeholder="Select Section"
+                    required>
+                    <md-option ng-repeat="section in vm.SectionList" ng-value="section.SectionBatchID">
+                        {{section.SectionTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+        </md-dialog-content>
+        <!-- / DIALOG CONTENT -->
+
+        <!-- DIALOG ACTIONS -->
+        <md-dialog-actions layout="row " layout-align="end  center ">
+            <md-button type="submit " ng-click="vm.UpdateStudentData()"
+                ng-disabled="contactForm.$invalid || contactForm.$pristine || Loading == true"
+                class="send-button md-accent md-raised ">
+                <span ng-if="!activated">Change Section</span>
+                <md-progress-circular ng-if="activated" class="md-accent md-hue-3" md-diameter="35px">
+                </md-progress-circular>
+            </md-button>
+        </md-dialog-actions>
+        <!-- / DIALOG ACTIONS -->
+
+    </form>
+
+</md-dialog>
+<!-- / DIALOG -->

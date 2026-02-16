@@ -1,0 +1,298 @@
+<div layout="row" layout-wrap>
+
+    <div class="timeline" layout="column" flex="100" flex-gt-sm="55" flex-gt-md="65" flex-order="2"
+        flex-order-gt-sm="1">
+
+        <div ng-if="vm.PostList.length > 0" flex class="search-input-wrapper" layout="row" layout-align="start center">
+            <md-input-container md-no-float class="m-0" style="width: 100%;">
+                <input id="search" placeholder="Search for Post" type="text" ng-model="vm.search">
+            </md-input-container>
+           
+        </div>
+
+  
+
+        <div class="timeline-item md-whiteframe-1dp" ng-repeat="Post in vm.PostList">
+            <header layout="row" layout-align="space-between start">
+                <div style="cursor: pointer;" ng-click="vm.GoToUserDetail( Post , $index)" class="user" layout="row" layout-align="start center">
+                    <!-- <img class="avatar" ng-src="{{Post.user.avatar}}"> -->
+                    <img ng-if="Post.UserImageName == null" class="avatar" src="assets/images/avatars/default_user.png">
+                    <img ng-if="Post.UserImageName != null" class="avatar" ng-src="{{vm.UserImagesPath+Post.UserImageName}}">
+
+                    <!-- {{Post.SubCategoryTitle}} -->
+                    <div layout="column">
+                        <div class="title">
+                            <span class="username md-accent-color">
+                                {{Post.StudentFirstName}} {{Post.StudentLastName}}
+                            </span>
+                            <span>
+                                <b> ({{Post.SubCategoryTitle}}) </b>
+                            </span>
+
+                        </div>
+                        <!-- <div class="time">{{post.time}}</div> -->
+                    </div>
+                </div>
+
+                <md-checkbox style="margin-left: 10px;" ng-change="vm.PostSelected(true,CampusStrengthObj.IsSelected)"
+                    ng-if="vm.IsAdmin == true && Post.AdminApprovalStatusID != vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID"
+                    ng-model="Post.IsSelected">
+
+                </md-checkbox>
+
+
+            </header>
+
+            <div class="content">
+                <div ng-if="Post.User_SubCategoryDescription" class="message">
+                    {{Post.User_SubCategoryDescription}}
+                </div>
+                <!-- <div layout="column" layout-gt-xs="row" flex>
+                    <div flex="100" flex-gt-xs="50" ng-if="Post.User_SubCategoryOrganizationName" class="message">
+                        <div class="title">
+                            <b> Organization </b> :  {{Post.User_SubCategoryOrganizationName}}
+                        </div>
+                        <!-- <div class="subtitle">
+                            {{Post.User_SubCategoryOrganizationName}}
+                        </div> --
+                    </div>
+
+                    <div flex="100" flex-gt-xs="50" ng-if="Post.User_SubCategoryTitle" class="message">
+                        <div class="title">
+                            <b> Title </b> :  {{Post.User_SubCategoryTitle}}
+                        </div>
+                        <!-- <div class="subtitle">
+                            {{Post.User_SubCategoryTitle}}
+                        </div> --
+                    </div>
+
+                </div> -->
+                <div layout="column" layout-gt-xs="row" flex>
+                    <div flex="100"  class="message">
+                    <!-- <div flex="100" flex-gt-xs="50" ng-if="Post.StartDate" class="message"> -->
+                        <div class="title" ng-if="Post.User_SubCategoryOrganizationName != null" >
+                            <b> Organization </b> :  {{Post.User_SubCategoryOrganizationName}}
+                        </div>
+                        <div class="title" ng-if="Post.User_SubCategoryTitle != null" >
+                            <b> Title </b> :  {{Post.User_SubCategoryTitle}}
+                        </div>
+                        <div class="title" ng-if="Post.StartDate != null" >
+                            <b> StartDate </b> : {{Post.StartDate | date}}
+                        </div>
+                        <div class="title" ng-if="Post.EndDate != null" >
+                            <b> EndDate </b> :   {{Post.EndDate | date}}
+                        </div>
+                        <!-- <div class="subtitle">
+                            {{Post.StartDate | date}}
+                        </div> -->
+                    </div>
+
+                    <!-- <div flex="100" flex-gt-xs="50" ng-if="Post.EndDate" class="message">
+                      
+                        <!-- <div class="subtitle">
+                            {{Post.EndDate | date}}
+                        </div> --
+                    </div> -->
+
+                </div>
+
+            </div>
+
+
+            <div layout="row" layout-align="start center">
+                <md-button class="like-button" style="cursor: pointer;"
+                    ng-click="vm.AddEditPostInteraction(Post ,vm.Constants_Types.Post_Interaction__Liked)">
+                    <div layout="row" layout-align="start center">
+                        <md-icon
+                            ng-style="{ 'color' : ( Post.LoggedInUserIsLiked == true ? 'green' : 'color: rgba(0, 0, 0, 0.3);' ) }"
+                            md-font-icon="icon-heart-outline" class="s16"></md-icon>
+                        <span>Like</span>&nbsp;<span>({{Post.LikeCount}})</span>
+                    </div>
+                </md-button>
+                <md-button class="like-button" style="cursor: pointer;"
+                    ng-click="vm.AddEditPostInteraction(Post ,vm.Constants_Types.Post_Interaction__Disliked)">
+                    <div layout="row" layout-align="start center">
+                        <md-icon
+                            ng-style="{ 'color' : ( Post.LoggedInUserIsDisLiked == true ? 'red' : 'color: rgba(0, 0, 0, 0.3);' ) }"
+                            md-font-icon="icon-heart-broken" class="s16"></md-icon>
+                        <span>DisLike</span>&nbsp;<span>({{Post.DisLikeCount}})</span>
+                    </div>
+                </md-button>
+                <md-button class="share-button" style="cursor: pointer;"
+                    ng-click="vm.AddEditPostInteraction( Post ,vm.Constants_Types.Post_Interaction__Interested)">
+                    <div  layout="row"
+                        layout-align="start center">
+                        <md-icon 
+                        ng-style="{ 'color' : ( Post.LoggedInUserIsInterested == true ? 'green' : '' ) }"
+                        md-font-icon="icon-flag-outline-variant" class="s16"></md-icon>
+                        <span>Interested</span>&nbsp;<span>({{Post.InterestedCount}})</span>
+                    </div>
+                </md-button>
+                <md-button class="share-button"
+                    ng-click="vm.AddEditPostInteraction( Post  ,vm.Constants_Types.Post_Interaction__Not_Interested)"
+                    style="cursor: pointer">
+
+                    <div 
+                        layout="row" layout-align="start center">
+                        <md-icon ng-style="{ 'color' : ( Post.LoggedInUserIsNotInterested == true ? 'green' : '' ) }"
+                         md-font-icon="icon-flag-outline-variant" class="s16"></md-icon>
+                        <span>Not Interested</span>&nbsp;<span>({{Post.NotInterestedCount}})</span>
+                    </div>
+                </md-button>
+            </div>
+            <!-- <md-divider></md-divider> -->
+
+
+
+            <footer class="" layout="column" layout-align="start start">
+
+                <md-checkbox ng-if="Post.CommentList.length > 1" ng-model="Post.IsComentVisible">
+                    View All Comment ({{Post.CommentList.length}})
+                </md-checkbox>
+                <!-- <span  ng-if="Post.CommentList.length < 2">
+                         Comments ({{Post.CommentList.length}})
+                    <span> -->
+
+
+
+                <div ng-if="Post.AdminApprovalStatusID == vm.Constants_Types.AdminApprovalStatus__Approved.SubCategoryID 
+                            && (Post.IsComentVisible == true || $index < 2)" class="comment" layout="row" layout-fill
+                    ng-repeat="comment in Post.CommentList">
+                    <!-- <img ng-src="{{comment.user.avatar}}" class="avatar" /> -->
+                    <img ng-if="comment.UserImageName == null" style="cursor: pointer;" ng-click="vm.GoToUserDetail( comment , $index)" ng-src="assets/images/avatars/default_user.png" class="avatar" />
+                    <img ng-if="comment.UserImageName != null" style="cursor: pointer;" class="avatar" ng-click="vm.GoToUserDetail( comment , $index)" ng-src="{{vm.UserImagesPath+Post.UserImageName}}">
+                    <!-- <img ng-if="" style="cursor: pointer;" ng-click="vm.GoToUserDetail( comment , $index)" ng-src="assets/images/avatars/default_user.png" class="avatar" /> -->
+
+                    <div flex layout="column">
+                        <div layout="row" layout-align="start center">
+                            <span style="cursor: pointer;" ng-click="vm.GoToUserDetail( comment , $index)" class="username">{{comment.InteractingUserFullName}}</span>
+                            <span class="username" style="cursor: pointer;"
+                                ng-if="comment.EditComment != true && comment.InteractingUserID == vm.currentLoggedInUser.UserID"
+                                ng-click="comment.EditComment = true">
+                                <md-icon md-font-icon="icon-pencil" class="report-button s16"></md-icon>
+                            </span>
+
+                            <span style="cursor: pointer;" ng-if="vm.IsAdmin == true || comment.InteractingUserID == vm.currentLoggedInUser.UserID"
+                                ng-click="vm.EditOrDeleteComment(comment,false,Post,$index)" class="username">
+                                <md-icon md-font-icon="icon-close" class="report-button s16"></md-icon>
+                            </span>
+
+                            <!-- <span class="time">{{comment.time}}</span> -->
+                        </div>
+                        <div class="message">
+                            <span ng-if="comment.EditComment != true">
+                                {{comment.Comments}}
+                            </span>
+
+                            <textarea style="width: 90% !important;min-height: 72px !important;"
+                                ng-if="comment.EditComment == true" placeholder="Add a comment..."
+                                ng-model="comment.Comments"></textarea>
+                            <span  class="username"
+                                ng-click="vm.EditOrDeleteComment(comment,true,Post,$index)"
+                                ng-if="comment.EditComment == true">
+                                <md-icon style="margin-top: 30px;color: green;cursor: pointer;"
+                                 md-font-icon="icon-telegram" class="report-button s25"></md-icon>
+                            </span>
+                        </div>
+                        <!-- <div class="actions" layout="row" layout-align="space-between center">
+                            
+                            <md-icon flex md-font-icon="icon-pencil" class="report-button s16"></md-icon>
+                            <md-icon flex md-font-icon="icon-telegram" class="report-button s16"></md-icon>
+                            
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="reply" layout="row" layout-fill>
+                    <img ng-if="vm.currentLoggedInUser.UserImageName == null" ng-click="vm.GoToUserDetail( vm.currentLoggedInUser   , $index)" style="cursor: pointer;"
+                        src="assets/images/avatars/default_user.png" class="avatar" />
+                        <img ng-if="vm.currentLoggedInUser.UserImageName != null" style="cursor: pointer;" class="avatar" 
+                        ng-click="vm.GoToUserDetail( vm.currentLoggedInUser   , $index)" ng-src="{{vm.UserImagesPath+vm.currentLoggedInUser.UserImageName}}">
+                    <!-- <img src="assets/images/avatars/profile.jpg" class="avatar" /> -->
+
+                    <form flex>
+                        <textarea placeholder="Add a comment..." ng-model="Post.Comments"></textarea>
+                        <md-button
+                            ng-click="vm.AddEditPostInteraction(Post ,vm.Constants_Types.Post_Interaction__Comment)"
+                            class="post-comment-button md-accent md-raised" aria-label="Post Comment">
+                            Post Comment
+                        </md-button>
+                    </form>
+                </div>
+            </footer>
+        </div>
+
+
+    </div>
+
+    <div class="timeline-sidebar" ng-if="vm.PostList.length > 0" layout="column" flex="100" flex-gt-sm="45" flex-gt-md="35" flex-order="1"
+        flex-order-gt-sm="2">
+
+        <div class="profile-box latest-activity md-whiteframe-1dp" layout="column">
+            <header class="md-accent-bg" layout="row" layout-align="space-between center">
+                <div class="title">Filters</div>
+                <!-- <div class="more secondary-text" translate="PROFILE.SEE_ALL">See All</div> -->
+            </header>
+
+            <div class="content" layout="row" layout-wrap>
+                <div class="activities">
+                    <div style="width: 100% !important;" ng-if="vm.IsAdmin == true" class="activity" layout="row" layout-align="start start">
+                        <!-- <md-input-container> -->
+                            <md-checkbox style="margin-left: 20px;" ng-if="vm.IsAdmin == true" ng-model="vm.SelectAll"
+                                ng-change="vm.toggleMultipleSelect(vm.SelectAll)">
+                                Select All
+                            </md-checkbox>
+                        <!-- </md-input-container> -->
+                    </div>
+                    <div style="width: 100% !important;" ng-if="vm.IsAdmin == true" class="activity" layout="row" layout-align="start start">
+
+                        <md-input-container>
+                            <md-radio-group layout="row" ng-model="vm.IsApproved">
+
+                                <md-radio-button ng-value="true">Approve </md-radio-button>
+
+                                <md-radio-button ng-value="false"> Reject </md-radio-button>
+
+                            </md-radio-group>
+                        </md-input-container>
+                        <md-button ng-disabled="vm.IsApproved == null" class="md-accent md-raised"
+                            ng-click="vm.UpdateSubCategoriesForMultipleUsers()" aria-label="Update Post">
+                            Update
+                        </md-button>
+                    </div>
+                    <md-divider  ng-if="vm.IsAdmin == true"></md-divider>
+                       
+
+                    <div class="activity" style="width: 100% !important;" layout="row" layout-align="start start">
+
+                        <md-input-container style="width: 100% !important;">
+                            <label>Post Type</label>
+                            <md-select name="PostType" ng-change="vm.GetUserSubcategories()"
+                                ng-model="vm.SelectedPostType">
+                                <md-option ng-repeat="PostType in vm.PostTypeList" ng-value="PostType">
+                                    {{PostType.SubCategoryTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+                    </div>
+                    <div class="activity" style="width: 100% !important;" layout="row" layout-align="start start">
+
+                        <md-input-container style="width: 100%  !important;"
+                            ng-if="vm.IsAdmin == true ||  vm.SelectedUserFromDiffState.UserID == vm.currentLoggedInUser.UserID">
+                            <label>Approval Type</label>
+                            <md-select name="ApprovalStatus" ng-change="vm.GetUserSubcategories()"
+                                ng-model="vm.SelectedApprovalSubCategoryID">
+                                <md-option ng-repeat="ApprovalStatus in vm.ApprovalStatusList"
+                                    ng-value="ApprovalStatus.SubCategoryID">
+                                    {{ApprovalStatus.SubCategoryTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
